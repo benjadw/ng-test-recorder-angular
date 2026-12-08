@@ -15,7 +15,8 @@ const fs = require('fs');
 const path = require('path');
 const { spawn, execSync } = require('child_process');
 const { createBuilder, targetFromTargetString } = require('@angular-devkit/architect');
-const { instrumentationFor } = require('../../instrument');
+const { instrumentWebpack } = require('../../instrument');
+const { CodeRecorder } = require('../../host/code-recorder');
 const { launchBrowser } = require('../../host/browser');
 const { ExtensionHost } = require('../../host/extension-host');
 const { Verifier } = require('../../verify');
@@ -57,14 +58,17 @@ async function record(options, context) {
   // ---- 1. servidor de desarrollo instrumentado
   const serveTarget = targetFromTargetString(options.serveTarget);
   const builderName = await context.getBuilderNameForTarget(serveTarget);
-  const instrumentation = instrumentationFor(builderName);
   const rawServe = await context.getTargetOptions(serveTarget);
-  if (options.port) rawServe.port = options.port;
-  rawServe.open = false;
-  const serveOptions = await context.validateOptions(rawServe, builderName);
+  const overrides = { open: false };
+  if (options.port) overrides.port = options.port;
+  const serveOptions = Object.assign({}, rawServe, overrides);
   const bt = serveOptions.browserTarget || serveOptions.buildTarget;
   const buildConfiguration = bt ? (targetFromTargetString(bt).configuration || null) : null;
-  log(`ng-test-recorder: servidor de desarrollo «${options.serveTarget}» (build «${buildConfiguration || 'por defecto'}», instrumentación ${instrumentation.name})`);
+  // el main.ts de la app: distingue su compilación de las de los remotos que sirva el mismo builder
+  let main = null;
+  try { const b = await context.getTargetOptions(targetFromTargetString(bt)); main = b.main || b.browser || null; } catch (e) { /* builder sin target de build */ }
+  const build = instrumentWebpack({ root, builderName, main });
+  log(`ng-test-recorder: servidor de desarrollo «${options.serveTarget}» (${builderName}, build «${buildConfiguration || 'por defecto'}»)`);
 
   const children = [];
   for (const cmd of options.commands || []) {
@@ -73,9 +77,9 @@ async function record(options, context) {
     children.push(child);
   }
 
-  const { executeDevServerBuilder } = require(require.resolve('@angular-devkit/build-angular', { paths: [root] }));
-  const transforms = instrumentation.transforms({ workspaceRoot: root });
-  const server$ = executeDevServerBuilder(serveOptions, context, transforms);
+  // se lanza el target del usuario tal cual, con su propio builder
+  const server = await context.scheduleTarget(serveTarget, overrides);
+  const server$ = server.output;
 
   let browser = null;
   let host = null;
@@ -87,6 +91,7 @@ async function record(options, context) {
     if (finished) return;
     finished = true;
     try { if (sub) sub.unsubscribe(); } catch (e) { /* noop */ }
+    server.stop().catch(() => undefined);
     children.forEach(killTree);
     try { if (browser) await browser.close(); } catch (e) { /* noop */ }
     try { fs.rmSync(path.join(root, '.ngtr', 'session.json'), { force: true }); } catch (e) { /* noop */ }
@@ -107,7 +112,8 @@ async function record(options, context) {
       if (started) return;
       started = true;
       try {
-        const base = String(out.baseUrl || `http://localhost:${serveOptions.port || 4200}/`).replace(/\/?$/, '/');
+        if (!build.applied) log('⚠ No se pudo instrumentar la compilación: los tests de «un componente» pueden no encontrar sus clases.');
+        const base = String(out.baseUrl || `http${serveOptions.ssl ? 's' : ''}://localhost:${serveOptions.port || 4200}/`).replace('//0.0.0.0', '//localhost').replace('//[::]', '//localhost').replace(/\/?$/, '/');
         const url = new URL(String(options.startPath || '/').replace(/^\//, ''), base).href;
         const lang = options.lang || systemLang();
         browser = await launchBrowser({
@@ -116,14 +122,15 @@ async function record(options, context) {
         });
         const verifier = new Verifier({
           workspaceRoot: root, recordingsDir: options.recordingsDir || 'src/ng-test-recorder/recordings',
-          project, buildConfiguration, jestConfig: options.jestConfig, script: options.script || 'test:record',
+          project, buildConfiguration, buildTarget: bt, chrome: !!options.chrome, jestConfig: options.jestConfig, script: options.script || 'test:record',
           remotes: options.remotes || {}, log,
           pkgImports: () => host.pkgImports(),
-          snapshot: () => host && host.lastSnapshot
+          snapshot: () => host && host.lastSnapshot,
+          code: () => host.takeCode()
         });
         host = new ExtensionHost({
           cdp: browser.cdp, browserDir: path.join(PKG_DIR, 'browser'), backgroundFile: path.join(PKG_DIR, 'host', 'background.js'),
-          lang, stateFile: path.join(root, '.ngtr', 'panel.json'), log,
+          lang, stateFile: path.join(root, '.ngtr', 'panel.json'), log, code: new CodeRecorder({ cdp: browser.cdp, assets: build.assets }),
           lib: {
             verify: (json, meta) => verifier.verify(json, meta),
             snapshot: () => host.snapshot(),

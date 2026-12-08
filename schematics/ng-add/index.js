@@ -14,7 +14,7 @@ const path = require('path');
 const { SchematicsException, chain } = require('@angular-devkit/schematics');
 const { NodePackageInstallTask } = require('@angular-devkit/schematics/tasks');
 
-const JEST_VERSIONS = { jest: '^29.7.0', 'jest-preset-angular': '^13.1.6', '@types/jest': '^29.5.14' };
+const JEST_VERSIONS = { jest: '^29.7.0', 'jest-preset-angular': '^13.1.6', '@types/jest': '^29.5.14', '@types/node': '^18.19.0' };
 
 function readJson(tree, file) {
   const buf = tree.read(file);
@@ -69,9 +69,6 @@ function addRecordTarget(options, ctx) {
     const targets = proj.architect || proj.targets;
     if (!targets || !targets.serve) throw new SchematicsException(`El proyecto «${name}» no tiene target «serve».`);
     const serve = targets.serve;
-    if (!/@angular-devkit\/build-angular:dev-server/.test(serve.builder || '')) {
-      context.logger.warn(`El target serve usa «${serve.builder}». ng-test-recorder ${require('../../package.json').version} solo instrumenta @angular-devkit/build-angular:dev-server (webpack).`);
-    }
     let conf = String(options.serveConfiguration || '').trim();
     if (conf && !(serve.configurations && serve.configurations[conf])) {
       const avail = Object.keys(serve.configurations || {}).join(', ') || 'ninguna';
@@ -104,6 +101,7 @@ function addScript(options, ctx) {
     const dev = pkg.devDependencies || {};
     const deps = Object.assign({}, pkg.dependencies || {}, dev);
     ctx.hasJest = !!(deps.jest && deps['jest-preset-angular']);
+    ctx.hasJestConfig = !!pkg.jest || ['js', 'ts', 'cjs', 'mjs', 'json'].some((e) => tree.exists('jest.config.' + e));
     // la app usa IndexedDB: jsdom no la tiene; fake-indexeddb permite restaurar la foto del estado
     if (!deps['fake-indexeddb'] && usesIndexedDb(tree)) {
       pkg.devDependencies = dev;
@@ -125,13 +123,21 @@ function addScript(options, ctx) {
 
 function setupJest(options, ctx) {
   return (tree, context) => {
-    if (ctx.hasJest) return tree;
+    if (ctx.hasJest && ctx.hasJestConfig) return tree;
     if (!options.setupJest) {
       context.logger.warn('El proyecto no tiene jest + jest-preset-angular: los tests grabados no se podrán comprobar hasta configurarlo.');
       return tree;
     }
     if (!tree.exists('jest.config.js') && !tree.exists('jest.config.ts')) {
-      tree.create('jest.config.js', `module.exports = {
+      tree.create('jest.config.js', `const { pathsToModuleNameMapper } = require('ts-jest');
+const ts = require('typescript');
+
+// los mismos alias que el tsconfig ("paths")
+const { config } = ts.readConfigFile(ts.sys.fileExists('tsconfig.base.json') ? 'tsconfig.base.json' : 'tsconfig.json', ts.sys.readFile);
+const { paths, baseUrl } = config.compilerOptions || {};
+
+module.exports = {
+  moduleNameMapper: paths ? pathsToModuleNameMapper(paths, { prefix: '<rootDir>/' + (baseUrl || '.').replace(/^\\.\\//, '') }) : {},
   preset: 'jest-preset-angular',
   setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
   globalSetup: 'jest-preset-angular/global-setup',

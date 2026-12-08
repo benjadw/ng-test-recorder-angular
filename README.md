@@ -78,10 +78,23 @@ describe('ng-test-recorder', () => {
 
 Se ejecutan con el resto de tus tests (`npx jest`, `npm test`).
 
+### Tests en Chrome
+
+Jest no usa un navegador, sino jsdom, una imitación. Si ahí no se puede reproducir lo grabado
+(microfrontends cargados de ciertas formas, canvas, librerías que Jest no sabe leer…), el test se
+genera y se comprueba **en Chrome de verdad, sin ventana**. No tienes que elegir nada: el panel te
+avisa. Sigue siendo un test de Jest, pero:
+
+- compila tu app con su target `build` (solo si ha cambiado algo; se guarda en `.ngtr/build/`);
+- añade `alta-de-tarea.rec.code.gz`, el código de los microfrontends tal y como se sirvió al grabar:
+  el test no usa la red ni necesita el remoto arrancado;
+- se salta los ratos en los que no pasa nada; si así no coincide, lo repite a la velocidad grabada;
+- en integración continua hace falta Chrome (si no hay, se descarga Chrome for Testing).
+
 ## Cómo funciona
 
-- **Build instrumentado**: el builder arranca el dev-server oficial de Angular con un plugin de
-  webpack que no toca tu código: registra, en el navegador, el fichero y el export de cada valor
+- **Build instrumentado**: el builder arranca tu propio target `serve`, sea cual sea su builder, con un
+  plugin de webpack que no toca tu código: registra, en el navegador, el fichero y el export de cada valor
   (clases, tokens…) y qué `inject()` hace cada clase. Así el test importa exactamente lo que se usó,
   sin heurísticas, también con clases ES2022 y librerías de `node_modules`.
 - **Modo aplicación**: el test arranca tu app completa (`main.ts`) en jsdom sobre un reloj virtual y
@@ -90,8 +103,8 @@ Se ejecutan con el resto de tus tests (`npx jest`, `npm test`).
   frontera (app y librerías propias) se sustituyen por dobles que responden con lo grabado; los
   tokens reciben el valor grabado.
 - **Microfrontends (Module Federation)**: el código que no ejecuta el webpack del proyecto es
-  externo. El test no carga nunca el remoto: sus web components se definen como dobles en el
-  instante grabado y su interior es opaco en las comparaciones.
+  externo. En jsdom, sus web components se definen como dobles en el instante grabado y su interior es
+  opaco en las comparaciones. En Chrome se ejecuta su código, el que se guardó al grabar.
 - **Foto del estado**: al pulsar Grabar se capturan por CDP localStorage, sessionStorage, cookies
   (también HttpOnly), **IndexedDB** (esquema y registros), **Cache Storage**, service workers,
   permisos, historial, zona horaria, idioma, viewport, pantalla… El test lo restaura y **comprueba
@@ -109,22 +122,23 @@ Se ejecutan con el resto de tus tests (`npx jest`, `npm test`).
 | `lang` | idioma del sistema | idioma del panel: es, en, fr, it, de, ja, zh_CN |
 | `startPath` | `/` | ruta que se abre al empezar |
 | `commands` | `[]` | comandos que arrancan a la vez (y se paran al terminar) |
+| `chrome` | `false` | generar todos los tests directamente para Chrome |
 | `jestConfig` | el que encuentre Jest | configuración de Jest para comprobar los tests |
 | `remotes` | `{}` | código de cada microfrontend, solo si un test necesita su código real |
 | `profile` | `~/.cache/ng-test-recorder/…` | perfil del navegador (los inicios de sesión se conservan) |
 
 ## Requisitos
 
-- Angular 15 con `@angular-devkit/build-angular:dev-server` (webpack).
+- Angular 15 con webpack: `@angular-devkit/build-angular`, `ngx-build-plus` o `@angular-builders/custom-webpack`.
 - Jest 28/29 con `jest-preset-angular` 12/13 (lo instala `ng add` si falta).
 - Node 18.10 o superior.
 
 ## Límites conocidos
 
-- jsdom no tiene layout real, canvas/WebGL, workers ni WebRTC: lo que dependa de ello se detecta al
-  comprobar el test y no se guarda.
-- Un remoto de Module Federation se prueba en su frontera; su interior, con su código (`remotes`) o en
-  su propio proyecto.
+- No se simulan las peticiones que hacen los web workers y service workers, ni WebRTC.
+- No se graban las ventanas emergentes ni otras pestañas.
+- Nx: el instalador necesita `angular.json`; con `project.json` no está soportado.
+- Un test en Chrome usa el microfrontend del día de la grabación: si cambia, hay que volver a grabar.
 - Los JSON contienen lo que viajó por la red y lo que se tecleó: usa usuarios de prueba.
 
 ## Licencia

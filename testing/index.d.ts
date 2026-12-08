@@ -26,4 +26,6 @@ export interface PlayOptions {
 }
 /** Reproduce una grabación dentro del test de Jest en curso. Falla con el paso exacto si diverge. */
 export declare function playRecording(rec: unknown, options: PlayOptions): Promise<void>;
+/** Reproduce la grabación en Chrome real, con la app compilada por su propio build. */
+export declare function playInChrome(files: { json: string; code?: string }, options: { dir: string; target: string; browser?: string }): Promise<void>;
 export declare const DEFAULTS: Required<NonNullable<PlayOptions['config']>>;

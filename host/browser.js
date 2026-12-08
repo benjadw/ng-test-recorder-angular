@@ -8,7 +8,7 @@
  * Siempre con ventana visible, salvo `headless` (pruebas automáticas).
  */
 'use strict';
-const { spawn } = require('child_process');
+const { spawn, execFile } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -16,7 +16,7 @@ const { Cdp, sleep } = require('./cdp');
 
 /** Versión mínima: el panel usa light-dark() (Chrome 123). */
 const MIN_CHROME = 123;
-const CACHE = path.join(os.homedir(), '.cache', 'puppeteer');
+const CACHE = process.env.PUPPETEER_CACHE_DIR || path.join(os.homedir(), '.cache', 'puppeteer');
 
 function cftExecutables(base) {
   if (!fs.existsSync(base)) return [];
@@ -35,15 +35,53 @@ async function findChromeForTesting(log) {
   if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
   const found = cftExecutables(path.join(CACHE, 'chrome'))[0];
   if (found) return found;
-  let browsers;
-  try { browsers = require('@puppeteer/browsers'); } catch (e) {
-    throw new Error('No encuentro Chrome for Testing. Instálalo con «npx @puppeteer/browsers install chrome@stable» o indica CHROME_PATH.');
-  }
-  const platform = browsers.detectBrowserPlatform();
-  const buildId = await browsers.resolveBuildId(browsers.Browser.CHROME, platform, 'stable');
-  log(`Descargando Chrome for Testing ${buildId} (solo la primera vez)…`);
-  const r = await browsers.install({ browser: browsers.Browser.CHROME, buildId, cacheDir: CACHE });
-  return r.executablePath;
+  return downloadChrome(log);
+}
+
+const CFT_INDEX = 'https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json';
+
+function exec(cmd, args) {
+  return new Promise((resolve, reject) => {
+    execFile(cmd, args, { windowsHide: true, maxBuffer: 32 * 1024 * 1024 }, (err, stdout, stderr) => (err ? reject(new Error((stderr || err.message).trim())) : resolve(stdout)));
+  });
+}
+
+/**
+ * Descarga la versión estable de Chrome for Testing con las herramientas del sistema: curl
+ * respeta el proxy (HTTPS_PROXY) y, en Windows, los certificados de la empresa.
+ */
+async function downloadChrome(log) {
+  const win = process.platform === 'win32';
+  const mac = process.platform === 'darwin';
+  const arm = process.arch === 'arm64';
+  const platform = win ? (process.arch === 'ia32' ? 'win32' : 'win64') : mac ? (arm ? 'mac-arm64' : 'mac-x64') : 'linux64';
+  const sys = (f) => (win ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', f + '.exe') : f);
+  // misma carpeta que usa Puppeteer, para compartir la descarga
+  const prefix = { 'mac-arm64': 'mac_arm', 'mac-x64': 'mac', linux64: 'linux' }[platform] || platform;
+  const base = path.join(CACHE, 'chrome');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ngtr-cft-'));
+  try {
+    const stable = JSON.parse(await exec(sys('curl'), ['-fsSL', CFT_INDEX])).channels.Stable;
+    const dl = stable.downloads.chrome.find((d) => d.platform === platform);
+    if (!dl || new URL(dl.url).origin !== 'https://storage.googleapis.com') throw new Error('no hay descarga para ' + platform);
+    log(`Descargando Chrome for Testing ${stable.version} (solo la primera vez)…`);
+    const zip = path.join(tmp, 'chrome.zip');
+    await exec(sys('curl'), ['-fsSL', '-o', zip, dl.url]);
+    fs.mkdirSync(base, { recursive: true });
+    const part = fs.mkdtempSync(path.join(base, '.ngtr-'));
+    try {
+      if (win) await exec(sys('tar'), ['-xf', zip, '-C', part]);
+      else if (mac) await exec('ditto', ['-x', '-k', zip, part]);
+      else await exec('unzip', ['-q', zip, '-d', part]);
+      fs.renameSync(part, path.join(base, `${prefix}-${stable.version}`));
+    } finally { fs.rmSync(part, { recursive: true, force: true }); }
+  } catch (e) {
+    throw new Error(`No se pudo descargar Chrome for Testing (${e.message}). ` +
+      'Instálalo con «npx @puppeteer/browsers install chrome@stable --path ~/.cache/puppeteer», indica CHROME_PATH o usa tu Chrome ("browser": "chrome" en el target record de angular.json).');
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  const exe = cftExecutables(base)[0];
+  if (!exe) throw new Error('Chrome for Testing se descargó, pero no se encuentra su ejecutable en ' + base);
+  return exe;
 }
 
 function findInstalledChrome() {
@@ -81,6 +119,7 @@ async function launchBrowser(opts) {
     `--window-size=${opts.width || 1360},${opts.height || 900}`,
     'about:blank'
   ];
+  args.unshift('--ignore-certificate-errors', ...(opts.args || [])); // ng serve --ssl usa un certificado propio
   if (opts.headless) args.unshift('--headless=new');
   const proc = spawn(exe, args, { stdio: 'ignore', env: Object.assign({}, process.env, { LANGUAGE: lang }) });
   let port = null;
@@ -101,8 +140,11 @@ async function launchBrowser(opts) {
     try { await cdp.send('Browser.close'); } catch (e) { /* noop */ }
     try { proc.kill(); } catch (e) { /* noop */ }
     if (!opts.profileDir) {
-      await sleep(500);
-      try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { /* perfil aún bloqueado */ }
+      // en Windows los ficheros siguen bloqueados hasta que terminan todos los procesos de Chrome
+      for (let i = 0; i < 25 && fs.existsSync(profile); i++) {
+        await sleep(200);
+        try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { /* aún bloqueado */ }
+      }
     }
   };
   return { cdp, close, proc, profile, port, exe };

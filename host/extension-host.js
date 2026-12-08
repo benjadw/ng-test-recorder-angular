@@ -151,6 +151,18 @@ class ExtensionHost {
 
   /** Foto del estado del navegador (host/snapshot.js) antes de empezar a grabar. */
   async snapshot() {
+    this.loads = 0;
+    await this.photo();
+    if (this.code) {
+      this.code.mainFrame = this.pageTargetId;
+      await this.code.start(Array.from(this.sessions.keys()), new URL(this.url).origin);
+    }
+    return this.lastSnapshot;
+  }
+
+  async photo() {
+    // en una carga nueva, el contexto de la página tarda un instante en existir
+    for (let i = 0; i < 100 && !this.frameTarget(0, 'main'); i++) await new Promise((r) => setTimeout(r, 10));
     const { takeSnapshot } = require('./snapshot');
     const t = this.frameTarget(0, 'main');
     if (!t) return null;
@@ -159,6 +171,14 @@ class ExtensionHost {
       evalMain: (expr) => this.evalIn(t.sid, t.ctx, expr)
     });
     return this.lastSnapshot;
+  }
+
+  /** Código ajeno al proyecto descargado durante la grabación (microfrontends…), comprimido. */
+  async takeCode() {
+    await this.retake;
+    if (!this.code) return null;
+    await this.code.stop(Array.from(this.sessions.keys()));
+    return this.code.pack();
   }
 
   /**
@@ -218,6 +238,7 @@ class ExtensionHost {
     // el objeto chrome del mundo aislado va siempre primero
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: pageShim(this.messages, this.lang), worldName: WORLD }, sessionId);
     for (const s of this.scripts.values()) await this.addScriptTo(s, sessionId);
+    if (this.code) await this.code.watch(sessionId);
     if (waiting) await cdp.send('Runtime.runIfWaitingForDebugger', {}, sessionId);
   }
 
@@ -268,7 +289,12 @@ class ExtensionHost {
       case 'Page.frameNavigated': {
         const f = m.params.frame;
         this.noteFrame(f.id, sid, !f.parentId && sid === this.pageSession);
-        if (!f.parentId && sid === this.pageSession) this.url = f.url + (f.urlFragment || '');
+        if (!f.parentId && sid === this.pageSession) {
+          this.url = f.url + (f.urlFragment || '');
+          // recarga completa durante la grabación (login con SSO…): el test empezará en esta carga,
+          // así que la foto tiene que ser la de ahora
+          if (this.session.recordingTab != null && ++this.loads > 1) this.retake = this.photo().catch(() => undefined);
+        }
         return;
       }
       case 'Page.navigatedWithinDocument':

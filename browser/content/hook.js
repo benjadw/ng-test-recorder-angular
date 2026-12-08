@@ -1289,15 +1289,82 @@
     if (e.ports && e.ports.length) warn('msg-ports', 'hook_warnMsgPorts');
   }
 
+  // ---- carga de microfrontends (Module Federation)
+  // El test no ejecuta el código del remoto, pero la app espera a que cargue: se graba cuándo
+  // terminó cada script suyo, qué contenedor publicó y cuándo entregó cada módulo (con la forma
+  // de lo que exporta). Esto corre en la fase de captura, antes que el onload de la app.
+  var federated = typeof WeakSet === 'function' ? new WeakSet() : null;
+
+  function onRemoteScript(src, ok, ext) {
+    var names = ok ? wrapContainers() : [];
+    var known = ext && Object.keys(REMOTE_TAGS).some(function (tag) { try { return new URL(REMOTE_TAGS[tag].url).origin === new URL(src).origin; } catch (x) { return false; } });
+    // los demás scripts externos (mapas, analítica…) siguen igual: Jest no simula su carga
+    if (names.length || known || (!ok && ext)) push({ k: 'script', t: pnow(), src: src, ok: ok ? 1 : 0, c: names.length ? names : undefined });
+  }
+
+  /** Contenedores de Module Federation recién publicados en window: se envuelven para observar get(). */
+  function wrapContainers() {
+    var names = [];
+    if (!federated) return names;
+    Object.getOwnPropertyNames(window).forEach(function (name) {
+      var d = Object.getOwnPropertyDescriptor(window, name);
+      var c = d && d.writable && d.value;
+      if (!c || typeof c !== 'object' || federated.has(c)) return;
+      var keys;
+      try { keys = Object.getOwnPropertyNames(c); } catch (x) { return; }
+      if (keys.length > 4 || keys.indexOf('get') < 0 || keys.indexOf('init') < 0 || typeof c.get !== 'function' || typeof c.init !== 'function') return;
+      var w = {
+        init: function () { return c.init.apply(c, arguments); },
+        get: function (m) {
+          var res = c.get.apply(c, arguments);
+          if (!res || typeof res.then !== 'function') return res;
+          return res.then(function (factory) {
+            var item = { k: 'mfget', t: pnow(), scope: name, m: String(m), ok: 1 };
+            push(item);
+            return typeof factory !== 'function' ? factory : function () {
+              var ex = factory.apply(this, arguments);
+              try { item.ex = exportShape(ex); } catch (x) { /* sin forma: módulo vacío */ }
+              return ex;
+            };
+          }, function (err) {
+            push({ k: 'mfget', t: pnow(), scope: name, m: String(m), ok: 0, err: String(err && err.message || err) });
+            throw err;
+          });
+        }
+      };
+      federated.add(c);
+      federated.add(w);
+      window[name] = w;
+      names.push(name);
+    });
+    return names;
+  }
+
+  /** Exports de un módulo remoto: { nombre: { f: 1 } } si es función o clase, { v } si son datos. */
+  function exportShape(ex) {
+    var o = {};
+    if (!ex || typeof ex !== 'object') return o;
+    Object.keys(ex).slice(0, 200).forEach(function (k) {
+      var v = ex[k];
+      if (typeof v === 'function') { o[k] = { f: 1 }; return; }
+      var s = core.serialize(v, false);
+      var js = jsonStringify(s);
+      o[k] = js && js.length < 20000 ? { v: s } : { v: {} };
+    });
+    return o;
+  }
+
   function onResource(e) {
     if (!recOn() || !R) return;
     var tg = e.target;
     if (!tg || tg.nodeType !== 1 || core.isOwn(tg)) return;
     var tag = tg.localName;
     if (tag === 'script') {
-      if (e.type === 'load' && tg.src && tg.hasAttribute('src')) {
+      if (tg.src && tg.hasAttribute('src')) {
         try {
-          if (new URL(tg.src).origin !== location.origin) warn('script:' + tg.src, 'hook_warnExtScript', [tg.src]);
+          var ext = new URL(tg.src).origin !== location.origin;
+          if (e.type === 'load' && ext) warn('script:' + tg.src, 'hook_warnExtScript', [tg.src]);
+          onRemoteScript(tg.src, e.type === 'load', ext);
         } catch (x) { /* noop */ }
       }
       return;

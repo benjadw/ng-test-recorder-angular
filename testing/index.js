@@ -32,7 +32,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DEFAULTS = exports.playRecording = void 0;
+exports.playInChrome = exports.DEFAULTS = exports.playRecording = void 0;
 const DEFAULT_CONFIG = {
     /** Carpeta (relativa a este fichero) donde están los .json grabados. */
     recordingsDir: 'recordings',
@@ -2598,6 +2598,7 @@ class Replay {
             });
         }
         this.defineProp(E, 'animate', { value: createAnimate(this), writable: true });
+        this.defineProp(win, 'getComputedStyle', { value: createComputedStyle(win.getComputedStyle), writable: true });
         if (!E.getAnimations)
             this.defineProp(E, 'getAnimations', { value: () => [], writable: true });
         if (!doc.getAnimations)
@@ -3422,6 +3423,62 @@ class Replay {
         this.rec.timeline = (this.rec.timeline || []).concat(later).sort((a, b) => a.t - b.t);
         this.trace(`microfrontend: ${tags.map((x) => x.tag).join(', ')} se definen vacíos`);
     }
+    /**
+     * Terminó de cargar (o falló) un script de un microfrontend: se publica su contenedor simulado
+     * y se avisa a la app con el mismo evento. Los trozos que pide el propio remoto no existen aquí.
+     */
+    applyRemoteScript(it) {
+        const bare = (u) => String(u || '').split('?')[0];
+        const pending = Array.from(doc.querySelectorAll('script[src]')).filter((s) => !s.__ngtrDone);
+        const same = pending.filter((s) => s.src === it.src);
+        const els = same.length ? same : pending.filter((s) => bare(s.src) === bare(it.src));
+        if (it.ok)
+            (it.c || []).forEach((name) => this.publishContainer(name));
+        if (!els.length)
+            return;
+        this.trace(`microfrontend: ${it.src} ${it.ok ? 'cargado (simulado)' : 'falla, como al grabar'}`);
+        for (const el of els) {
+            Object.defineProperty(el, '__ngtrDone', { value: true });
+            this.dispatch(el, new win.Event(it.ok ? 'load' : 'error'));
+        }
+    }
+    /** Contenedor de Module Federation: get() se resuelve cuando lo hizo al grabar, con un módulo doble. */
+    publishContainer(name) {
+        const ctx = this;
+        const remotes = this.remotes || (this.remotes = new Map());
+        win[name] = {
+            init: () => Promise.resolve(),
+            get(m) {
+                return new Promise((resolve, reject) => {
+                    const key = name + '#' + m;
+                    const e = remotes.get(key) || { waiting: [], done: null };
+                    remotes.set(key, e);
+                    if (e.done)
+                        ctx.settleRemote(e.done, resolve, reject);
+                    else
+                        e.waiting.push([resolve, reject]);
+                });
+            }
+        };
+    }
+    applyRemoteModule(it) {
+        const remotes = this.remotes || (this.remotes = new Map());
+        const key = it.scope + '#' + it.m;
+        const e = remotes.get(key) || { waiting: [], done: null };
+        remotes.set(key, e);
+        e.done = it;
+        e.waiting.splice(0).forEach(([resolve, reject]) => this.settleRemote(it, resolve, reject));
+    }
+    settleRemote(it, resolve, reject) {
+        if (!it.ok) {
+            reject(new Error(it.err || 'El microfrontend no cargó'));
+            return;
+        }
+        const mod = {};
+        for (const k of Object.keys(it.ex || {}))
+            mod[k] = it.ex[k].f ? function () { } : core.revive(it.ex[k].v);
+        resolve(() => mod);
+    }
     defineRemoteStub(tag) {
         if (!win.customElements || win.customElements.get(tag))
             return;
@@ -3878,6 +3935,8 @@ class Replay {
                 case 'media': return this.mediaChange(it.q, it.m);
                 case 'obs': return this.deliverObservation(it);
                 case 'cedef': return this.defineRemoteStub(it.tag);
+                case 'script': return this.applyRemoteScript(it);
+                case 'mfget': return this.applyRemoteModule(it);
                 case 'resize': return this.applyResize(it);
                 case 'nav': return this.applyNav(it);
                 case 'storage': return this.applyStorage(it);
@@ -4779,6 +4838,47 @@ function createFakeEventSource(ctx) {
 /* ---------------------------------------------------------------------------
  * Web Animations con tiempos reales sobre el reloj virtual
  * ------------------------------------------------------------------------- */
+/**
+ * jsdom devuelve '' en las propiedades que nadie ha puesto (opacity, transform, height…); un
+ * navegador da siempre su valor inicial. Las animaciones de Angular toman ese '' por «el elemento
+ * ya no está»: se saltan la animación de salida y no retiran el elemento (p. ej. la lista de un
+ * p-dropdown al cerrarse).
+ */
+const INITIAL_STYLE = (() => {
+    const t = {
+        opacity: '1', transform: 'none', transformOrigin: '0px 0px', filter: 'none', clipPath: 'none', boxShadow: 'none', visibility: 'visible',
+        maxHeight: 'none', maxWidth: 'none', color: 'rgb(0, 0, 0)', backgroundColor: 'rgba(0, 0, 0, 0)', borderColor: 'rgb(0, 0, 0)',
+        fontSize: '16px', letterSpacing: 'normal', lineHeight: 'normal', overflow: 'visible', zIndex: 'auto', position: 'static',
+        top: 'auto', right: 'auto', bottom: 'auto', left: 'auto', flexGrow: '0', flexShrink: '1', strokeDashoffset: '0px'
+    };
+    for (const k of ['height', 'width', 'minHeight', 'minWidth', 'margin', 'padding', 'borderWidth', 'borderRadius', 'outlineWidth'])
+        t[k] = '0px';
+    for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+        t['margin' + side] = '0px';
+        t['padding' + side] = '0px';
+        t['border' + side + 'Width'] = '0px';
+    }
+    for (const k of Object.keys(t))
+        t[k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())] = t[k];
+    return t;
+})();
+function createComputedStyle(original) {
+    return function getComputedStyle(el) {
+        const cs = original.apply(win, arguments);
+        // de un elemento fuera del documento, el navegador también devuelve ''
+        if (!el || !el.isConnected)
+            return cs;
+        const initial = (k, v) => (v === '' && Object.prototype.hasOwnProperty.call(INITIAL_STYLE, k) ? INITIAL_STYLE[k] : v);
+        return new Proxy(cs, {
+            get(target, k) {
+                if (k === 'getPropertyValue')
+                    return (name) => initial(String(name), target.getPropertyValue(name));
+                const v = target[k];
+                return typeof v === 'function' ? v.bind(target) : typeof k === 'string' ? initial(k, v) : v;
+            }
+        });
+    };
+}
 function createAnimate(ctx) {
     const ET = win.EventTarget;
     class Animation extends ET {
@@ -4951,3 +5051,37 @@ function playRecording(rec, options) {
 }
 exports.playRecording = playRecording;
 exports.DEFAULTS = DEFAULT_CONFIG;
+/**
+ * Reproduce la grabación en Chrome real (sin ventana) con la app compilada por su propio build.
+ * Para lo que jsdom no puede: microfrontends cargados de cualquier forma, canvas, workers, layout,
+ * constantes o alias de webpack… Corre en otro proceso (replay/run.js).
+ */
+function playInChrome(files, options) {
+    SPEC_DIR = options.dir;
+    wsRootCache = null;
+    const root = findWorkspaceRoot();
+    const args = { json: path.resolve(options.dir, files.json), code: files.code ? path.resolve(options.dir, files.code) : null, root, target: options.target, browser: options.browser, realTime: options.realTime };
+    const { execFile } = require('child_process');
+    return new Promise((resolve, reject) => {
+        execFile(realProcess.execPath, [path.join(__dirname, '..', 'replay', 'run.js'), JSON.stringify(args)], { maxBuffer: 64 * 1024 * 1024, windowsHide: true, env: Object.assign({}, realProcess.env) }, (err, stdout, stderr) => {
+            const m = /\n__NGTR__(.*)\n/.exec(String(stdout));
+            if (!m) {
+                reject(new Error('ng-test-recorder: no se pudo reproducir en Chrome.\n' + String(stderr || (err && err.message) || stdout).slice(-4000)));
+                return;
+            }
+            const r = JSON.parse(m[1]);
+            if (r.ok) {
+                resolve();
+                return;
+            }
+            const lines = ['✗ La reproducción en Chrome NO coincide con lo grabado:', ''];
+            r.results.filter((x) => x.kind === 'fail').forEach((x, i) => lines.push(`  ${i + 1}) ${x.text}`));
+            if ((r.missing || []).length)
+                lines.push('', '  Peticiones sin grabar:', ...r.missing.slice(0, 10).map((u) => '   · ' + u));
+            if ((r.errors || []).length)
+                lines.push('', '  Errores de la app:', ...r.errors.slice(0, 8).map((e) => '   · ' + String(e).split('\n').slice(0, 2).join(' ')));
+            reject(new Error(lines.join('\n')));
+        });
+    });
+}
+exports.playInChrome = playInChrome;

@@ -64,6 +64,11 @@
       "type": "string",
       "default": "test:record",
       "description": "Nombre del script de package.json que lanza la grabación (solo para los textos)."
+    },
+    "chrome": {
+      "type": "boolean",
+      "default": false,
+      "description": "Ejecutar siempre los tests en Chrome sin ventana. Por defecto se usa jsdom (más rápido) y Chrome solo si jsdom no puede con la app."
     }
   },
   "required": [

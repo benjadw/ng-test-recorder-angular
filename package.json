@@ -46,7 +46,8 @@
     "testing/index.js",
     "testing/index.d.ts",
     "verify",
-    "README.md"
+    "README.md",
+    "replay"
   ],
   "peerDependencies": {
     "@angular/core": "^15.0.0",
@@ -57,7 +58,6 @@
     "typescript": ">=4.8.2 <5.0.0"
   },
   "dependencies": {
-    "@puppeteer/browsers": "^2.4.0",
     "ws": "^8.18.0"
   },
   "engines": {

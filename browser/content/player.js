@@ -20,13 +20,17 @@
   if (window.__ngtrPlayer) return;
   var KEY = '__ngtr_play';
   var raw = null;
-  try { raw = sessionStorage.getItem(KEY); } catch (e) { /* sin acceso */ }
+  // como test (replay/run.js) la grabación viene en una variable y las diferencias son fallos
+  var TEST = window.__ngtrPlay || null;
+  if (TEST) { raw = TEST.json; delete window.__ngtrPlay; }
+  else try { raw = sessionStorage.getItem(KEY); } catch (e) { /* sin acceso */ }
   if (!raw) return;
   try { sessionStorage.removeItem(KEY); } catch (e) { /* noop */ }
   // textos traducidos (este mundo no tiene chrome.i18n): los deja el service worker junto a la grabación
   var MSGS = {};
   try { MSGS = JSON.parse(sessionStorage.getItem(KEY + '_msgs') || '{}') || {}; sessionStorage.removeItem(KEY + '_msgs'); } catch (e) { /* noop */ }
   /** Icono propio ya hecho (llega con los textos: este mundo no carga shared/icons.js). */
+  if (TEST) MSGS = TEST.msgs || {};
   function ICON(name) { return (MSGS.__icons && MSGS.__icons[name]) || ''; }
   var RESULT_ICON = { ok: 'check', fail: 'cross', warn: 'warn' };
   function T(key) {
@@ -121,7 +125,52 @@
   nativeAdd.call(document, 'readystatechange', function () {
     if (document.readyState === 'interactive') nSetTimeout(markStart, 0);
   });
-  function elapsed() { return T0 == null ? 0 : pnow() - T0; }
+  // Test: un equipo cargado va por detrás de la grabación (arranca más tarde, pinta más
+  // despacio). El reloj de la reproducción, que también es la hora que ve la app, no adelanta a lo
+  // grabado: espera a que cargue la página, a la siguiente petición y (mustWait) a que la pantalla sea la
+  // grabada. Si algo no llega en 10 s, es que ha cambiado: se deja de esperar. Los temporizadores de la app
+  // van por este mismo reloj, para que un sondeo cada 5 s siga cayendo donde cayó.
+  var patient = !!TEST;
+  var PATIENCE = 10000;
+  var lag = 0;
+  var frozenAt = null;
+  var holdKey = null;
+  var holdSince = 0;
+  var domReadyT = 0;
+  (rec.timeline || []).some(function (it) { if (it.type === 'DOMContentLoaded') domReadyT = it.t; return !!domReadyT; });
+  function ceiling() {
+    var max = Infinity;
+    var key = null;
+    if (frozenAt != null) { max = frozenAt; key = 'screen'; }
+    if (domReadyT && document.readyState === 'loading' && domReadyT < max) { max = domReadyT; key = 'dom'; }
+    for (var i = 0; netEntries && i < netEntries.length; i++) {
+      var c = netEntries[i];
+      // 20 ms de margen: lo que provoca la petición puede estar apuntado un instante después que ella
+      if (!c.used && c.e.tReq <= (rec.end || Infinity) && c.e.tReq + 20 < max) { max = c.e.tReq + 20; key = c; }
+    }
+    // ¿falta un temporizador de la app que cae justo después? Puede ser quien hace la petición
+    if (key !== 'screen') {
+      for (var j = 0; queue && j < queue.length && queue[j].t <= max + 500; j++) {
+        if (queue[j].kind === 'app' && !queue[j].cancelled) { max = Math.max(max, queue[j].t); break; }
+      }
+    }
+    return { max: max, key: key };
+  }
+  function elapsed() {
+    if (T0 == null) return 0;
+    var now = pnow();
+    var t = now - T0 - lag;
+    if (!patient) return t;
+    var c = ceiling();
+    var max = c.max;
+    var key = c.key;
+    if (t < max - 0.5) { holdKey = null; return t; }
+    if (t < max) return t;
+    if (holdKey !== key) { holdKey = key; holdSince = now; }
+    if (now - holdSince > PATIENCE) { patient = false; return t; }
+    lag += t - max;
+    return max;
+  }
 
   // ------------------------------------------------------------------ determinismo
   var det = rec.determinism || {};
@@ -399,7 +448,7 @@
       var FakeWS = function WebSocket(url, protocols) {
         var abs = new URL(String(url), location.href).href;
         // el socket de recarga en caliente de ng serve sigue siendo real
-        if (DEV_SOCKET.test(abs)) return protocols === undefined ? new NWS(url) : new NWS(url, protocols);
+        if (DEV_SOCKET.test(abs) && !TEST) return protocols === undefined ? new NWS(url) : new NWS(url, protocols);
         var ws = new EventTarget();
         Object.setPrototypeOf(ws, FakeWS.prototype);
         ws.url = abs.replace(/^http/, 'ws');
@@ -424,7 +473,7 @@
           if (typeof h === 'function') h.call(ws, e);
           nativeDispatch.call(ws, e);
         };
-        if (!s && (finished || pastEnd())) {
+        if (!s && (finished || pastEnd() || DEV_SOCKET.test(abs))) {
           // tras la reproducción: se queda conectando, sin aviso
         } else if (!s) {
           addResult('fail', T('player_unrecorded', 'WebSocket ' + url));
@@ -563,14 +612,88 @@
     if (qTimer) { nClearTimeout(qTimer); qTimer = null; }
     purge();
     if (!queue.length || posted) return;
-    qTimer = nSetTimeout(runDue, Math.max(0, queue[0].t - elapsed()));
+    var gap = queue[0].t - elapsed();
+    qTimer = nSetTimeout(runDue, Math.max(0, gap));
+    if (gap > 60) skipIdle();
   }
+  // ---- Test: temporizadores de la app en el reloj de la reproducción y salto de los ratos muertos
+  var frames = 0; // requestAnimationFrame que la app tiene pendientes
+  var probing = false;
+  var activity = 0;
+  var nRaf = window.requestAnimationFrame.bind(window);
+  if (TEST) (function () {
+    var nClear = window.clearTimeout.bind(window);
+    var live = {};
+    var id = 1e9; // lejos de los identificadores nativos
+    var start = function (repeat) {
+      return function (fn, delay) {
+        var args = Array.prototype.slice.call(arguments, 2);
+        var me = ++id;
+        var every = Math.max(repeat ? 1 : 0, Number(delay) || 0);
+        var run = function () {
+          if (repeat) live[me] = enqueue(Math.max(live[me].t + every, elapsed()), run, 'app'); else delete live[me];
+          if (typeof fn === 'function') fn.apply(window, args); else (0, eval)(String(fn));
+        };
+        live[me] = enqueue(elapsed() + every, run, 'app');
+        return me;
+      };
+    };
+    window.setTimeout = start(false);
+    window.setInterval = start(true);
+    window.clearTimeout = window.clearInterval = function (h) {
+      if (live[h]) { cancelTask(live[h]); delete live[h]; } else nClear(h);
+    };
+    var pending = {};
+    var nCancel = window.cancelAnimationFrame.bind(window);
+    window.requestAnimationFrame = function (cb) {
+      var h = nRaf(function (ts) { delete pending[h]; frames--; activity++; cb(ts); });
+      pending[h] = true;
+      frames++;
+      return h;
+    };
+    window.cancelAnimationFrame = function (h) { if (pending[h]) { delete pending[h]; frames--; } nCancel(h); };
+    // un worker trabaja en tiempo real: con él no se salta nada
+    if (window.Worker) {
+      var NW = window.Worker;
+      window.Worker = new Proxy(NW, { construct: function (C, a, nt) { TEST.skip = false; return Reflect.construct(C, a, nt === window.Worker ? C : nt); } });
+    }
+  })();
+
+  function animating() {
+    return document.getAnimations().some(function (a) {
+      if (a.playState !== 'running' && !a.pending) return false;
+      var e = a.effect && a.effect.getComputedTiming();
+      return !e || isFinite(e.endTime);
+    });
+  }
+  /** Tres fotogramas seguidos sin nada en marcha: el reloj pasa a lo siguiente que tenga que ocurrir. */
+  function skipIdle() {
+    if (probing || !TEST || !TEST.skip || !patient || T0 == null) return;
+    probing = true;
+    var quiet = 0;
+    var seen = activity;
+    var look = function () {
+      if (!TEST.skip || !patient || finished) { probing = false; return; }
+      if (frames || animating() || activity !== seen || document.readyState !== 'complete') { quiet = 0; seen = activity; } else quiet++;
+      if (quiet < 3) { nRaf(look); return; }
+      probing = false;
+      purge();
+      if (!queue.length) return;
+      var to = Math.min(queue[0].t, ceiling().max);
+      var d = to - elapsed();
+      if (d > 5) { lag -= d; arm(); }
+    };
+    nRaf(look);
+  }
+
   function runDue() {
     if (qTimer) { nClearTimeout(qTimer); qTimer = null; }
     purge();
     if (queue.length && queue[0].t <= elapsed() + 0.5) {
+      if (mustWait(queue[0])) { qTimer = nSetTimeout(runDue, 20); return; }
       var task = queue.shift();
-      try { task.fn(); } catch (e) { console.error('[ng-test-recorder] reproductor', e); }
+      activity++;
+      try { task.fn(); } catch (e) { if (task.kind === 'app') reportError(e); else console.error('[ng-test-recorder] reproductor', e); }
       purge();
       if (queue.length && queue[0].t <= elapsed() + 0.5) {
         posted = true;
@@ -581,8 +704,18 @@
     arm();
   }
 
+  /** Antes de pulsar, teclear o comprobar: ¿la pantalla todavía no es la grabada? */
+  function mustWait(task) {
+    var it = task.it;
+    if (!patient || !it || stopped) { frozenAt = null; return false; }
+    var cp = it.k === 'expect' ? it.exp.cp : it.k === 'ev' && /^(pointerdown|mousedown|keydown|touchstart)$/.test(it.type) ? it.cp : null;
+    if (!cp || core.fingerprint(document, FP_OPTS).h === cp.h) { frozenAt = null; return false; }
+    if (frozenAt == null) frozenAt = elapsed();
+    return true;
+  }
+
   function startTimeline() {
-    items.forEach(function (x) { enqueue(x.it.t, function () { if (!stopped) apply(x.it); }, 'tl'); });
+    items.forEach(function (x) { enqueue(x.it.t, function () { if (!stopped) apply(x.it); }, 'tl').it = x.it; });
     enqueue(total + 50, finish, 'tl');
   }
 
@@ -749,17 +882,31 @@
     dispatch(window, new StorageEvent('storage', { key: it.key, oldValue: it.ov, newValue: it.nv, url: location.href, storageArea: area }));
   }
 
+  /** En un test no hay pantalla que mirar: el informe dice dónde empieza a cambiar el texto. */
+  function textDiff(cp, fp) {
+    if (!TEST) return '';
+    var a = typeof cp.s === 'number' ? (rec.samples || [])[cp.s] : cp.s;
+    var b = fp.s;
+    if (typeof a !== 'string' || typeof b !== 'string') return '';
+    if (a === b) return ' (mismo texto; ' + cp.n + ' nodos grabados, ' + fp.n + ' ahora)';
+    var i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    i = Math.max(0, i - 20);
+    return ' Grabado «…' + a.slice(i, i + 80) + '…», ahora «…' + b.slice(i, i + 80) + '…».';
+  }
+
   function compareCheckpoint(it, fp) {
     if (!it.cp || fp.h === it.cp.h) return;
-    addResult('warn', T('player_screenDiffers', step, it.type, core.describe(it.tg)));
+    addResult(TEST ? 'fail' : 'warn', T('player_screenDiffers', step, it.type, core.describe(it.tg)) + textDiff(it.cp, fp));
   }
 
   function checkExpectation(exp) {
     var label = exp.label || exp.property || T('player_check');
     var target = exp.target || {};
     // Igual que el lanzador: la pantalla entera debe coincidir con la grabada en la aserción.
-    if (exp.cp && core.fingerprint(document, FP_OPTS).h !== exp.cp.h) {
-      addResult('fail', T('player_expScreen', label));
+    var fp = exp.cp && core.fingerprint(document, FP_OPTS);
+    if (fp && fp.h !== exp.cp.h) {
+      addResult('fail', T('player_expScreen', label) + textDiff(exp.cp, fp));
     }
     var r = core.resolve(target.loc, document);
     var actual;
@@ -798,7 +945,9 @@
     renderBar();
     showSummary();
     resultsClosed = true; // a partir de aquí la app sigue sola: nada más cuenta como resultado
-    send({ type: 'end', ok: !results.some(function (r) { return r.kind === 'fail'; }) });
+    var ok = !results.some(function (r) { return r.kind === 'fail'; });
+    send({ type: 'end', ok: ok });
+    if (TEST && window.__ngtrDone) window.__ngtrDone(JSON.stringify({ ok: ok, results: results }));
   }
 
   function stop() {

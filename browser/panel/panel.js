@@ -871,6 +871,7 @@
         <div class="done-title"><svg class="big-check" viewBox="0 0 40 40"><path d="M7 21 l9 9 l18 -20"/></svg><h2>${title}</h2></div>
         <p><b>${name}</b>${v.duration != null ? ` <small>· ${T('lib_jestTime', fmtMs(v.duration))}</small>` : ''}</p>
         <div class="box howto"><div><small>${v.status === 'passed' ? T('lib_savedIn') : T('lib_pendingIn')}</small><br>${files}</div></div>
+        ${v.status === 'passed' && v.chrome ? `<p class="muted"><small>${T('lib_inChrome')}</small></p>` : ''}
         ${v.status === 'passed' ? `<p class="muted"><small>${T('lib_runHint', `<code>${esc(v.command || 'npx jest')}</code>`)}</small></p>` : ''}
         ${warnings}
         <div class="row" style="margin-top:10px">${replay}${again}</div>`;

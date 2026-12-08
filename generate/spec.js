@@ -120,6 +120,10 @@ ${header}
  */
 import { playRecording } from 'ng-test-recorder/testing';
 
+// así no hace falta @types/node en el tsconfig de Jest
+declare const require: any;
+declare const __dirname: string;
+
 describe('ng-test-recorder', () => {
   it(${jsStr(rec.name)}, () => playRecording(require(${jsStr(jsonRel)}), {
     ${opts.join(',\n    ')}
@@ -128,4 +132,28 @@ describe('ng-test-recorder', () => {
 `;
 }
 
-module.exports = { generateSpec, slug, importSpec, classImports };
+/** Test que se reproduce en Chrome real (cuando jsdom no basta). */
+function generateChromeSpec(rec, ctx) {
+  const header = describeRecording(rec, ctx).filter((l) => !/^(MODO|Dobles|Tokens|Microfrontends)/.test(l)).map((l) => (l ? ' * ' + l : ' *')).join('\n');
+  const base = './' + path.basename(ctx.jsonFile, '.json');
+  return `/*
+${header}
+ *
+ * EN CHROME: esta app necesita un navegador de verdad, así que el test compila el proyecto
+ * (${ctx.buildTarget}) y reproduce la grabación en Chrome sin ventana. No usa la red: el código de
+ * los microfrontends está en ${path.basename(base)}.code.gz.
+ */
+import { playInChrome } from 'ng-test-recorder/testing';
+
+declare const __dirname: string;
+
+describe('ng-test-recorder', () => {
+  it(${jsStr(rec.name)}, () => playInChrome({ json: ${jsStr(base + '.json')}, code: ${jsStr(base + '.code.gz')} }, {
+    dir: __dirname,
+    target: ${jsStr(ctx.buildTarget)}
+  }), 900000);
+});
+`;
+}
+
+module.exports = { generateChromeSpec, generateSpec, slug, importSpec, classImports };

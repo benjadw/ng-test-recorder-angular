@@ -50,6 +50,7 @@ class NgtrWebpackPlugin {
   /** @param {{ root: string }} options raíz del workspace (rutas relativas a ella) */
   constructor(options) {
     this.root = options.root;
+    this.assets = options.assets || new Set();
   }
 
   apply(compiler) {
@@ -63,6 +64,8 @@ class NgtrWebpackPlugin {
       }
       generate() {
         const compilation = this.compilation;
+        // módulos que webpack ejecuta durante la compilación (CSS): no van al navegador
+        if (!compilation.chunkGraph) return '';
         const mods = {};
         for (const m of compilation.modules) {
           const id = compilation.chunkGraph.getModuleId(m);
@@ -148,6 +151,7 @@ class NgtrWebpackPlugin {
       }
     }
 
+    compiler.hooks.afterEmit.tap(NAME, (compilation) => { for (const a of compilation.getAssets()) this.assets.add(a.name.split('?')[0].split(path.sep).join('/')); this.assets.add('index.html'); });
     compiler.hooks.thisCompilation.tap(NAME, (compilation) => {
       compilation.hooks.additionalTreeRuntimeRequirements.tap(NAME, (chunk, set) => {
         set.add(RuntimeGlobals.interceptModuleExecution);
@@ -158,21 +162,4 @@ class NgtrWebpackPlugin {
   }
 }
 
-/** Implementación webpack de la interfaz BuildInstrumentation (ver index.js). */
-const webpackInstrumentation = {
-  name: 'webpack',
-  supports(builderName) {
-    return /@angular-devkit\/build-angular:(dev-server|browser)$/.test(builderName);
-  },
-  /** Transformación para `serveWebpackBrowser(options, context, { webpackConfiguration })`. */
-  transforms(ctx) {
-    return {
-      webpackConfiguration: (config) => {
-        config.plugins = (config.plugins || []).concat(new NgtrWebpackPlugin({ root: ctx.workspaceRoot }));
-        return config;
-      }
-    };
-  }
-};
-
-module.exports = { NgtrWebpackPlugin, webpackInstrumentation };
+module.exports = { NgtrWebpackPlugin };

@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 const createCore = require('../browser/shared/core.js');
-const { generateSpec, slug } = require('../generate/spec');
+const { generateSpec, generateChromeSpec, slug } = require('../generate/spec');
 const { tokenImports } = require('../analysis/project');
 const { snapshotWarnings } = require('../host/snapshot');
 
@@ -78,6 +78,8 @@ class Verifier {
 
   async verify(json, meta) {
     const rec = JSON.parse(json);
+    let code = null;
+    try { code = this.code && await this.code(); } catch (e) { /* sin él, el test en Chrome dirá qué falta */ }
     if (meta && meta.name) rec.name = meta.name;
     if (meta && meta.description) rec.description = meta.description;
     const folder = String((meta && meta.folder) || '').replace(/\\/g, '/').split('/').filter((x) => x.trim()).map(slug).join('/');
@@ -100,13 +102,35 @@ class Verifier {
       rec.warnings = (Array.isArray(rec.warnings) ? rec.warnings : []).concat(snapshotWarnings(snap));
     }
     fs.writeFileSync(jsonFile, core.formatRecording(rec));
-    fs.writeFileSync(specFile, generateSpec(rec, {
+    const ctx = {
       specDir: dir, workspaceRoot: this.workspaceRoot, jsonFile, project: this.project,
-      buildConfiguration: this.buildConfiguration, pkgImports, script: this.script, remotes: this.remotes
-    }));
+      buildConfiguration: this.buildConfiguration, buildTarget: this.buildTarget, pkgImports, script: this.script, remotes: this.remotes
+    };
+    fs.writeFileSync(specFile, generateSpec(rec, ctx));
+    const codeFile = path.join(dir, base + '.rec.code.gz');
+    const chrome = this.buildTarget ? { spec: generateChromeSpec(rec, ctx), code, codeFile } : null;
     const warnings = Array.isArray(rec.warnings) ? rec.warnings.slice() : [];
     this.log(`Test generado: ${rel(this.workspaceRoot, specFile)} — comprobándolo con Jest…`);
-    return this.check({ specFile, jsonFile, warnings });
+    // lo que pasa dentro de un microfrontend solo se puede comprobar ejecutando su código
+    const inside = (rec.expectations || []).some((e) => e.remote);
+    if ((inside || this.chrome) && chrome) return this.checkInChrome({ specFile, jsonFile, warnings }, chrome);
+    const res = await this.check({ specFile, jsonFile, warnings });
+    if (res.status === 'passed' || !chrome) return res;
+    this.log('En jsdom no se puede reproducir: se prueba en Chrome de verdad…');
+    const real = await this.checkInChrome({ specFile, jsonFile, warnings }, chrome, res);
+    return real;
+  }
+
+  /** El mismo test, pero en Chrome. Si tampoco pasa, el informe lleva los dos motivos. */
+  async checkInChrome(v, chrome, jsdom) {
+    if (jsdom && jsdom.failedFile) fs.rmSync(jsdom.failedFile, { force: true });
+    fs.writeFileSync(v.specFile, chrome.spec);
+    if (chrome.code) fs.writeFileSync(chrome.codeFile, chrome.code);
+    const res = await this.check(Object.assign({}, v, { codeFile: chrome.codeFile }));
+    res.chrome = true;
+    if (res.status === 'passed') res.files.push(rel(this.workspaceRoot, chrome.codeFile));
+    else if (jsdom) res.report = (res.report || res.message || '') + '\n\n── En jsdom (primer intento) ──\n' + (jsdom.report || jsdom.message || '');
+    return res;
   }
 
   async check(v) {
@@ -123,7 +147,7 @@ class Verifier {
     this.log(`✗ No se guarda (el test no pasa). Informe:\n${res.report}`);
     return {
       status: res.error ? 'error' : 'failed', message: res.error ? res.report.slice(0, 400) : undefined,
-      specFile, failedFile, jsonFile: v.jsonFile, files: [rel(this.workspaceRoot, failedFile), files[1]],
+      specFile, failedFile, jsonFile: v.jsonFile, codeFile: v.codeFile, files: [rel(this.workspaceRoot, failedFile), files[1]],
       duration: res.duration, report: res.report, warnings: v.warnings
     };
   }
@@ -142,7 +166,7 @@ class Verifier {
     if (name === 'discard') {
       const to = path.join(this.workspaceRoot, '.ngtr', 'discarded', Date.now().toString(36));
       fs.mkdirSync(to, { recursive: true });
-      for (const f of [v.failedFile, v.specFile, v.jsonFile]) {
+      for (const f of [v.failedFile, v.specFile, v.jsonFile, v.codeFile]) {
         if (f && fs.existsSync(f)) fs.renameSync(f, path.join(to, path.basename(f)));
       }
       this.log(`Grabación descartada (copia en ${rel(this.workspaceRoot, to)}).`);

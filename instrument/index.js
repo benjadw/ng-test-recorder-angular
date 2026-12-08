@@ -1,30 +1,58 @@
 /*
- * ng-test-recorder · interfaz de instrumentación del build
+ * ng-test-recorder · instrumentación del build
  * ---------------------------------------------------------
- * Una BuildInstrumentation sabe enganchar el sistema de build del proyecto para que, en el
- * navegador, window.__ngtrReg diga de qué fichero y export es cada valor (ver webpack.js).
- *
- *   interface BuildInstrumentation {
- *     name: string;
- *     supports(builderName: string): boolean;     // p. ej. '@angular-devkit/build-angular:dev-server'
- *     transforms(ctx: { workspaceRoot: string }): object;  // lo que se pasa al builder de Angular
- *   }
- *
- * Hoy: webpack (Angular 15). Para esbuild (Angular 17+) se añadirá otra implementación con un
- * plugin onLoad/onEnd que produzca el mismo registro.
+ * Funciona con CUALQUIER builder de Angular 15 basado en webpack: el estándar, ngx-build-plus,
+ * @angular-builders/custom-webpack, los de Nx… Cada uno construye su configuración a su manera,
+ * pero todos acaban llamando a `compiler.watch()` de webpack dentro de este mismo proceso: ahí se
+ * añade el plugin (webpack.js), sin tocar la configuración del usuario.
  */
 'use strict';
-const { webpackInstrumentation } = require('./webpack');
+const path = require('path');
+const { NgtrWebpackPlugin } = require('./webpack');
 
-const ALL = [webpackInstrumentation];
+const norm = (p) => String(p || '').split(path.sep).join('/').toLowerCase();
 
-function instrumentationFor(builderName) {
-  const found = ALL.find((i) => i.supports(builderName));
-  if (!found) {
-    throw new Error(`ng-test-recorder: el builder «${builderName}» no está soportado todavía. ` +
-      'Soportados: @angular-devkit/build-angular:dev-server (webpack).');
+/** Copias de webpack que puede usar el proyecto (la de build-angular, la de la raíz, la del builder). */
+function webpackCopies(root, builderName) {
+  const from = [root];
+  for (const pkg of ['@angular-devkit/build-angular', '@angular-devkit/build-webpack', String(builderName || '').split(':')[0]]) {
+    try { from.push(path.dirname(require.resolve(pkg + '/package.json', { paths: [root] }))); } catch (e) { /* no está */ }
   }
-  return found;
+  const copies = new Set();
+  for (const dir of from) { try { copies.add(require(require.resolve('webpack', { paths: [dir] }))); } catch (e) { /* no está */ } }
+  return Array.from(copies);
 }
 
-module.exports = { instrumentationFor, ALL };
+/**
+ * Prepara webpack para instrumentar la app que se va a servir.
+ * @param {{ root: string, builderName: string, main: string|null }} o `main`: su main.ts. Un
+ *   builder puede compilar también los remotos en este proceso (Nx): esos no se instrumentan.
+ * @returns {{ applied: boolean, assets: Set<string> }} estado que se va rellenando al compilar
+ */
+function instrumentWebpack(o) {
+  const state = { applied: false, assets: new Set() };
+  const main = o.main && norm(path.resolve(o.root, o.main));
+  const isApp = (compiler) => {
+    if (!main) return true;
+    let entry = compiler.options.entry;
+    try { entry = norm(JSON.stringify(entry)).replace(/\/\/+/g, '/').replace(/\\+/g, '/'); } catch (e) { return true; }
+    return typeof compiler.options.entry === 'function' || entry.indexOf(main) >= 0 || entry.indexOf(norm(o.main)) >= 0;
+  };
+  for (const webpack of webpackCopies(o.root, o.builderName)) {
+    const P = webpack.Compiler && webpack.Compiler.prototype;
+    if (!P || P.__ngtrWatch) continue;
+    const watch = P.watch;
+    Object.defineProperty(P, '__ngtrWatch', { value: true });
+    P.watch = function () {
+      if (!this.__ngtr && isApp(this)) {
+        this.__ngtr = true;
+        state.applied = true;
+        new NgtrWebpackPlugin({ root: o.root, assets: state.assets }).apply(this);
+      }
+      return watch.apply(this, arguments);
+    };
+  }
+  return state;
+}
+
+module.exports = { instrumentWebpack };
