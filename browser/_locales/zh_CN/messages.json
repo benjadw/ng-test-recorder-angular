@@ -1,0 +1,728 @@
+{
+  "ext_name": {
+    "message": "ng test recorder"
+  },
+  "ext_description": {
+    "message": "录制 Angular 应用中的真实交互，并生成能够忠实重放这些交互的确定性 Jest 测试。"
+  },
+  "cmd_toggle": {
+    "message": "打开面板 / 停止录制"
+  },
+  "panel_close": {
+    "message": "关闭面板"
+  },
+  "steps_aria": {
+    "message": "进度"
+  },
+  "step_setup": {
+    "message": "准备"
+  },
+  "step_record": {
+    "message": "录制"
+  },
+  "step_result": {
+    "message": "结果"
+  },
+  "step_done": {
+    "message": "测试"
+  },
+  "loading": {
+    "message": "加载中…"
+  },
+  "err_openFirst": {
+    "message": "请先打开 {0}"
+  },
+  "path_whole": {
+    "message": "(完整状态)"
+  },
+  "perm_text": {
+    "message": "录制或重放时，扩展需要访问页面：它会重新加载应用，并跟随其 iframe 和登录流程（Keycloak 或其他 SSO），这些通常位于其他域名。只需授权一次，任何数据都不会离开你的电脑。"
+  },
+  "perm_button": {
+    "message": "授予访问权限…"
+  },
+  "perm_granted": {
+    "message": "已授予访问权限：现在可以继续了"
+  },
+  "detect_none": {
+    "message": "目前在此页面上没有发现 Angular 应用。"
+  },
+  "detect_noneHint": {
+    "message": "如果它在登录后才出现（Keycloak…），你仍然可以录制。应用必须以<b>开发模式</b>运行（ng serve）。"
+  },
+  "detect_whereTop": {
+    "message": "位于主页面"
+  },
+  "detect_whereIframe": {
+    "message": "位于 iframe 中"
+  },
+  "detect_noDev": {
+    "message": "Angular {0}，{1}，但<b>未处于开发模式</b>（没有 <code>ng</code> 对象）。"
+  },
+  "detect_noDevHint": {
+    "message": "使用 <code>ng serve</code> 运行应用，才能选择组件作为结果。"
+  },
+  "detect_searching": {
+    "message": "正在此标签页中查找 Angular…"
+  },
+  "detect_ok": {
+    "message": "Angular <b>{0}</b>，开发模式，{1}。"
+  },
+  "detect_okDetail": {
+    "message": "<code>ng</code> 对象可用 · zone.js {0}"
+  },
+  "detect_zoneYes": {
+    "message": "存在"
+  },
+  "detect_zoneNo": {
+    "message": "缺失"
+  },
+  "info_summary": {
+    "message": "详细信息"
+  },
+  "info_record": {
+    "message": "点击<b>录制</b>后页面会重新加载，并从加载开始捕获一切：网络、iframe、通过 Keycloak 或其他 SSO 登录… 测试从应用的最后一次加载开始。"
+  },
+  "setup_lead": {
+    "message": "录制你在 Angular 应用中的操作，并将其转换为<mark>精确</mark>重放的 Jest 测试。"
+  },
+  "setup_name": {
+    "message": "测试名称"
+  },
+  "setup_namePh": {
+    "message": "例如：注册一个 QA 角色的用户"
+  },
+  "setup_desc": {
+    "message": "描述"
+  },
+  "setup_optional": {
+    "message": "(可选)"
+  },
+  "setup_descPh": {
+    "message": "测试检查什么以及原因"
+  },
+  "setup_record": {
+    "message": "录制"
+  },
+  "setup_reloading": {
+    "message": "正在重新加载…"
+  },
+  "setup_hintStop": {
+    "message": "停止：Alt+Shift+R"
+  },
+  "setup_hintName": {
+    "message": "请先命名"
+  },
+  "setup_or": {
+    "message": "或者"
+  },
+  "play_title": {
+    "message": "重放已保存的测试"
+  },
+  "play_text": {
+    "message": "加载一个 <code>.json</code> 文件，在此标签页中逐步查看录制的内容（使用录制的后端响应）。"
+  },
+  "play_load": {
+    "message": "加载测试 (.json)"
+  },
+  "play_meta": {
+    "message": "{0} · {1} 个事件 · {2} 个请求 · {3} 项检查 · 格式 v{4}"
+  },
+  "play_here": {
+    "message": "在此重放"
+  },
+  "play_otherOrigin": {
+    "message": "它是在 {0} 上录制的，而此标签页位于 {1}。"
+  },
+  "play_open": {
+    "message": "打开 {0}"
+  },
+  "play_thenReopen": {
+    "message": "然后重新打开面板并加载测试。"
+  },
+  "play_notRecording": {
+    "message": "这不是 ng test recorder 的录制文件"
+  },
+  "play_preparing": {
+    "message": "准备中…"
+  },
+  "rec_title": {
+    "message": "正在录制…"
+  },
+  "rec_text": {
+    "message": "像平常一样使用应用。所有内容都会被记录：点击、键盘、网络、定时器…"
+  },
+  "rec_stop": {
+    "message": "要<b>停止</b>录制，请点击扩展图标（或按 <b>Alt+Shift+R</b>）。"
+  },
+  "result_title": {
+    "message": "测试应该检查什么？"
+  },
+  "result_meta": {
+    "message": "录制时长 {0} · {1} 个事件 · {2} 个请求"
+  },
+  "result_foreign": {
+    "message": "在其他 iframe 中有 {0} 次交互：这些不会被重放。"
+  },
+  "result_element": {
+    "message": "HTML 元素"
+  },
+  "result_elementHint": {
+    "message": "文本、值、属性、HTML…"
+  },
+  "result_needsDev": {
+    "message": "需要 Angular 处于开发模式"
+  },
+  "result_component": {
+    "message": "Angular 组件"
+  },
+  "result_componentHint": {
+    "message": "其状态中的任意属性"
+  },
+  "result_checks": {
+    "message": "检查项 ({0})"
+  },
+  "result_remove": {
+    "message": "移除"
+  },
+  "result_none": {
+    "message": "暂无。请至少添加一项，让测试检查结果。"
+  },
+  "result_generating": {
+    "message": "正在生成…"
+  },
+  "result_generate": {
+    "message": "生成测试"
+  },
+  "result_discard": {
+    "message": "放弃"
+  },
+  "result_warnings": {
+    "message": "提示"
+  },
+  "result_confirmNoChecks": {
+    "message": "没有检查项 · 确定吗？再点一次"
+  },
+  "confirm_again": {
+    "message": "确定吗？再点一次"
+  },
+  "match_equals": {
+    "message": "等于"
+  },
+  "match_contains": {
+    "message": "包含"
+  },
+  "choose_add": {
+    "message": "添加检查"
+  },
+  "choose_other": {
+    "message": "重新选择"
+  },
+  "choose_cancel": {
+    "message": "取消"
+  },
+  "choose_propTitle": {
+    "message": "要检查哪个属性？"
+  },
+  "choose_compTitle": {
+    "message": "要检查 {0} 的哪个属性？"
+  },
+  "choose_treeHint": {
+    "message": "点击树中的一个属性（{0} 展开）。"
+  },
+  "tree_component": {
+    "message": "(组件)"
+  },
+  "exp_label": {
+    "message": "{1} 的{0}"
+  },
+  "prop_text": {
+    "message": "文本 (规范化的 textContent)"
+  },
+  "prop_value": {
+    "message": "值 (value)"
+  },
+  "prop_checked": {
+    "message": "已勾选 (checked)"
+  },
+  "prop_selectedText": {
+    "message": "所选选项 (文本)"
+  },
+  "prop_disabled": {
+    "message": "已禁用 (disabled)"
+  },
+  "prop_html": {
+    "message": "内部 HTML (规范化)"
+  },
+  "prop_childCount": {
+    "message": "子元素数量"
+  },
+  "prop_attr": {
+    "message": "属性“{0}”"
+  },
+  "prop_exists": {
+    "message": "存在于 DOM 中"
+  },
+  "done_preparing": {
+    "message": "正在准备 JSON…"
+  },
+  "done_truncated": {
+    "message": "(视图已截断；下载的文件是完整的)"
+  },
+  "done_title": {
+    "message": "测试已就绪！"
+  },
+  "done_meta": {
+    "message": "{0} · {1} 项检查 · {2} 个模拟请求 · {3} 个事件"
+  },
+  "done_downloadJson": {
+    "message": "下载 JSON"
+  },
+  "done_launcherTitle": {
+    "message": "通用 Jest 启动器 (ng-test-recorder.spec.ts)"
+  },
+  "done_downloadLauncher": {
+    "message": "下载启动器"
+  },
+  "howto_title": {
+    "message": "使用方法"
+  },
+  "howto_1": {
+    "message": "将 <code>ng-test-recorder.spec.ts</code> 复制到 <code>src/ng-test-recorder/</code>（只需一次，适用于所有测试）。"
+  },
+  "howto_2": {
+    "message": "将此 JSON 保存到 <code>src/ng-test-recorder/recordings/</code>。每个 JSON 就是一个测试。"
+  },
+  "howto_3": {
+    "message": "运行你的 Jest 测试：<code>npx jest ng-test-recorder</code>"
+  },
+  "howto_req": {
+    "message": "要求：jest-preset-angular，以及 tsconfig.spec.json 中的 <code>\"target\": \"ES2016\"</code>（与 jest-preset-angular 的要求相同）。"
+  },
+  "howto_special": {
+    "message": "此测试需要一项设置才能运行"
+  },
+  "howto_specialTitle": {
+    "message": "运行前：在启动器中做一项设置"
+  },
+  "howto_remoteWhat": {
+    "message": "此测试使用了微前端 {1}（从 {2} 加载）的代码：{0}。Jest 在你的项目中找不到它。"
+  },
+  "howto_remoteWhere": {
+    "message": "在 <code>ng-test-recorder.spec.ts</code> 开头的 <code>CONFIG</code> 中，填写该微前端项目的文件夹（相对于你的项目根目录）："
+  },
+  "howto_remotePath": {
+    "message": "path/to/{0}/project"
+  },
+  "howto_remoteOnce": {
+    "message": "每个启动器只需设置一次，适用于该微前端的所有测试。下载新的启动器后需重新设置。"
+  },
+  "done_warnings": {
+    "message": "录制提示"
+  },
+  "done_viewJson": {
+    "message": "查看录制的 JSON"
+  },
+  "done_replay": {
+    "message": "查看重放"
+  },
+  "done_new": {
+    "message": "新的录制"
+  },
+  "done_launcherError": {
+    "message": "无法生成启动器：{0}"
+  },
+  "toast_downloaded": {
+    "message": "已下载：{0}"
+  },
+  "bridge_hookTimeout": {
+    "message": "此框架中的录制器没有响应。"
+  },
+  "bridge_noHook": {
+    "message": "此框架中没有录制器。"
+  },
+  "rec_badge": {
+    "message": "录制中"
+  },
+  "rec_noticeHint": {
+    "message": "点击扩展图标（或按 Alt+Shift+R）停止"
+  },
+  "hook_warnWindowOpen": {
+    "message": "应用调用了 window.open({0})：在测试中它将返回 null。"
+  },
+  "hook_warnTimerCap": {
+    "message": "定时器过多：从第 {0} 个起未记录其真实时间。"
+  },
+  "hook_warnLayoutCap": {
+    "message": "布局读取过多；从第 {0} 次起不再记录。"
+  },
+  "hook_warnNetCap": {
+    "message": "录制的网络响应超过 {0} MB：之后的响应未保存，测试中将为空。请录制更短的流程。"
+  },
+  "hook_warnCmCap": {
+    "message": "组件边界记录的值超过 {0} MB：之后的值未保存。请录制更短的流程。"
+  },
+  "hook_warnDnd": {
+    "message": "使用了 HTML5 拖放：jsdom 未实现该功能，因此无法忠实重放。"
+  },
+  "hook_warnBigFile": {
+    "message": "所选文件超过 5 MB：录制时未包含其内容。"
+  },
+  "hook_warnMsgPorts": {
+    "message": "收到了带有 MessagePort 的消息：端口不会被重放。"
+  },
+  "hook_warnExtScript": {
+    "message": "动态加载了外部脚本（{0}）：Jest 不会执行它。"
+  },
+  "hook_warnDiscarded": {
+    "message": "已丢弃之前的 {0} 次页面加载（例如 Keycloak 登录）。测试从最后一次加载开始。"
+  },
+  "hook_warnNoDoc": {
+    "message": "无法捕获文档的初始 HTML。"
+  },
+  "hook_pickComponent": {
+    "message": "点击一个 <b>Angular 组件</b> · 按 <kbd>Esc</kbd> 取消"
+  },
+  "hook_pickElement": {
+    "message": "点击一个 <b>HTML 元素</b> · 按 <kbd>Esc</kbd> 取消"
+  },
+  "hook_pickLayers": {
+    "message": "Shift+滚轮 或 {0}/{1}：后面 / 前面的图层"
+  },
+  "hook_pickFilter": {
+    "message": "仅限标签："
+  },
+  "hook_pickNoLoc": {
+    "message": "无法定位该元素（它是否位于另一个 iframe 中？）"
+  },
+  "hook_noRecording": {
+    "message": "此框架中没有录制内容。"
+  },
+  "hook_component": {
+    "message": "组件"
+  },
+  "player_viewport": {
+    "message": "当前窗口为 {0}，录制时为 {1}：依赖尺寸的内容可能显示不同。"
+  },
+  "player_dialog": {
+    "message": "{0} 与录制内容不一致。"
+  },
+  "player_unrecordedReq": {
+    "message": "{0} 不在录制内容中（已返回网络错误）。"
+  },
+  "player_unrecorded": {
+    "message": "{0} 不在录制内容中。"
+  },
+  "player_notFound": {
+    "message": "第 {0} 步：未找到用于“{2}”的 {1}。"
+  },
+  "player_files": {
+    "message": "无法重放所选文件。"
+  },
+  "player_screenDiffers": {
+    "message": "第 {0} 步（{2} 上的 {1}）：屏幕与录制时不同。"
+  },
+  "player_expScreen": {
+    "message": "{0}：断言时的屏幕与录制时不一致"
+  },
+  "player_expNoComp": {
+    "message": "{0}：未找到组件 {1}"
+  },
+  "player_expNoProp": {
+    "message": "{0}：该属性不存在"
+  },
+  "player_expNoEl": {
+    "message": "{0}：未找到该元素"
+  },
+  "player_expMismatch": {
+    "message": "{0} — 期望 {1}，实际 {2}"
+  },
+  "player_unused": {
+    "message": "有 {0} 个录制的请求在重放期间没有发出。"
+  },
+  "player_stopped": {
+    "message": "重放在第 {0} 步停止。"
+  },
+  "player_stop": {
+    "message": "停止"
+  },
+  "player_results": {
+    "message": "结果"
+  },
+  "player_close": {
+    "message": "关闭"
+  },
+  "player_sumFail": {
+    "message": "重放与录制不一致（{0} 处失败）"
+  },
+  "player_sumOk": {
+    "message": "重放完成：{0} 项检查通过"
+  },
+  "player_check": {
+    "message": "检查"
+  },
+  "action_recording": {
+    "message": "正在录制… 点击停止"
+  },
+  "action_playing": {
+    "message": "正在重放… 点击停止"
+  },
+  "action_cantRun": {
+    "message": "ng test recorder 无法在此页面上运行"
+  },
+  "err_otherTab": {
+    "message": "另一个标签页中已有正在进行的录制。"
+  },
+  "err_noAngular": {
+    "message": "未在此标签页中检测到已录制的 Angular 应用。它是否以开发模式运行（ng serve）？"
+  },
+  "err_export": {
+    "message": "无法导出录制内容。"
+  },
+  "err_badJson": {
+    "message": "该文件不是有效的 JSON。"
+  },
+  "err_notRecording": {
+    "message": "该 JSON 不是 ng test recorder 的录制文件。"
+  },
+  "err_iframeRecording": {
+    "message": "此录制是在 iframe 中完成的：播放器只支持主页面中的应用。"
+  },
+  "err_stopFirst": {
+    "message": "请先停止当前的录制。"
+  },
+  "err_tooBig": {
+    "message": "录制内容超出 sessionStorage 容量（{0}）。"
+  },
+  "err_prepare": {
+    "message": "无法准备页面：{0}"
+  },
+  "err_reloaded": {
+    "message": "页面在完成前被重新加载：录制已丢失。请重新录制。"
+  },
+  "err_noLast": {
+    "message": "此标签页中尚未生成任何录制。"
+  },
+  "err_template": {
+    "message": "启动器模板已损坏"
+  },
+  "perm_pageTitle": {
+    "message": "页面访问权限"
+  },
+  "perm_pageIntro": {
+    "message": "为了<b>录制</b>和<b>重放</b>测试，ng test recorder 需要在你使用它时读取和修改你访问的页面："
+  },
+  "perm_pageWhy1": {
+    "message": "重新加载应用并从头开始录制（网络、定时器、事件…）；"
+  },
+  "perm_pageWhy2": {
+    "message": "跟随 iframe 和登录流程（Keycloak 或其他 SSO），它们通常位于其他域名；"
+  },
+  "perm_pageWhy3": {
+    "message": "重放时，用录制的响应替换对后端的调用。"
+  },
+  "perm_pagePrivacy": {
+    "message": "它只会在你从面板发出请求时才执行操作。所有数据都保留在你的电脑上：扩展不会向任何服务器发送数据。你可以随时在 chrome://extensions 中撤销此权限。"
+  },
+  "perm_pageGrant": {
+    "message": "授予访问权限"
+  },
+  "perm_pageCancel": {
+    "message": "暂不"
+  },
+  "perm_pageDenied": {
+    "message": "未授予访问权限。没有该权限就无法录制或重放。"
+  },
+  "diag_link": {
+    "message": "组件模式能在这个应用中使用吗？运行诊断"
+  },
+  "diag_name": {
+    "message": "组件模式诊断"
+  },
+  "diag_title": {
+    "message": "诊断：选择组件"
+  },
+  "diag_text": {
+    "message": "已录制应用的加载过程。点击你想单独测试的组件，我会告诉你它能否在边界处录制。"
+  },
+  "diag_pick": {
+    "message": "选择组件"
+  },
+  "diag_noReport": {
+    "message": "无法生成报告。"
+  },
+  "diag_noDev": {
+    "message": "应用未处于开发模式（没有 ng 对象）：请使用 ng serve 运行。"
+  },
+  "diag_ng": {
+    "message": "Angular {0}，开发模式。"
+  },
+  "diag_defs": {
+    "message": "加载时捕获的定义：{0} 个组件、{1} 个服务、{2} 个指令、{3} 个管道、{4} 个模块。"
+  },
+  "diag_missed": {
+    "message": "屏幕上有 {0} 个组件在定义时未被捕获（例如 {1}）。它们通常来自使用原生类字段编译的库。"
+  },
+  "diag_missedNone": {
+    "message": "屏幕上的所有组件在定义时都已捕获。"
+  },
+  "diag_noComp": {
+    "message": "无法分析所选组件。"
+  },
+  "diag_comp": {
+    "message": "组件：{0} <{1}>"
+  },
+  "diag_standalone": {
+    "message": "独立组件（standalone）"
+  },
+  "diag_module": {
+    "message": "在 NgModule 中声明"
+  },
+  "diag_compMissed": {
+    "message": "加载时未捕获到该组件的定义：无法从其创建开始录制。"
+  },
+  "diag_io": {
+    "message": "输入：{0} · 输出：{1}"
+  },
+  "diag_tokens": {
+    "message": "注入：{0}"
+  },
+  "diag_tokensNone": {
+    "message": "没有注入任何依赖。"
+  },
+  "diag_svcOk": {
+    "message": "{0}（字段“{1}”）：可见的服务，将在边界处录制。"
+  },
+  "diag_svcProxy": {
+    "message": "{0}（字段“{1}”）：定义时未捕获的库服务，将通过代理录制（只会丢失在构造函数中的调用）。"
+  },
+  "diag_token": {
+    "message": "{0}：令牌或非可见服务的值，将捕获其值。"
+  },
+  "diag_children": {
+    "message": "Angular 子组件：{0}"
+  },
+  "diag_childrenMissed": {
+    "message": "定义时未捕获的子组件：{0}。它们的服务调用将通过代理录制。"
+  },
+  "diag_wc": {
+    "message": "内部的 Web 组件：{0}。不会重放其内部，但会重放它们发出的事件。"
+  },
+  "diag_iframes": {
+    "message": "内部的 iframe：{0}。不会重放其内容，但会重放其消息。"
+  },
+  "diag_projection": {
+    "message": "使用了投影内容（ng-content）：将以静态 HTML 重建。"
+  },
+  "diag_reportTitle": {
+    "message": "诊断报告"
+  },
+  "diag_verdict_ok": {
+    "message": "兼容：该组件可以在边界处录制。"
+  },
+  "diag_verdict_warn": {
+    "message": "兼容但有提示：请查看标有“!”的项目。"
+  },
+  "diag_verdict_bad": {
+    "message": "存在阻碍：请查看标有{0}的项目。"
+  },
+  "diag_copy": {
+    "message": "复制报告"
+  },
+  "diag_copied": {
+    "message": "报告已复制"
+  },
+  "diag_done": {
+    "message": "完成"
+  },
+  "cm_pick": {
+    "message": "只测试一个组件…"
+  },
+  "cm_target": {
+    "message": "要测试的组件：{0}"
+  },
+  "cm_clear": {
+    "message": "移除组件（应用测试）"
+  },
+  "cm_hint": {
+    "message": "在组件边界处录制：测试只挂载该组件（及其子组件），并用录制的内容替代它的服务。"
+  },
+  "cm_pickBanner": {
+    "message": "点击要测试的组件 · 按 Esc 取消"
+  },
+  "pick_layersHint": {
+    "message": "Shift+滚轮 或 {0}/{1}：后面 / 前面的组件"
+  },
+  "pick_filterOn": {
+    "message": "仅限标签："
+  },
+  "pick_noMatch": {
+    "message": "此处没有与筛选匹配的组件"
+  },
+  "pick_filterPh": {
+    "message": "可选：app-user, mfe-*, *-card"
+  },
+  "pick_filterTitle": {
+    "message": "按标签筛选选择器"
+  },
+  "pick_filterText": {
+    "message": "选择要测试的组件或检查项时，只会高亮并允许选择标签匹配的元素。当目标被许多其他元素遮挡时很有用。留空则不筛选。"
+  },
+  "pick_remoteTitle": {
+    "message": "这部分由微前端“{0}”渲染"
+  },
+  "pick_remoteText": {
+    "message": "它位于 {0} 内。Jest 测试不会加载微前端，因此此检查只会在浏览器回放时进行；Jest 会跳过并给出提示。若要在 Jest 中检查，请录制一个以该微前端组件为被测组件的测试。"
+  },
+  "exp_remoteOnly": {
+    "message": "来自微前端“{0}”：只在浏览器回放时检查，Jest 中不检查"
+  },
+  "cm_mode": {
+    "message": "组件模式：{0}"
+  },
+  "cm_noNg": {
+    "message": "无法选择组件：应用未处于开发模式（没有 ng 对象）。"
+  },
+  "hook_cmNoTarget": {
+    "message": "录制中未找到组件 {0}：已生成应用测试。"
+  },
+  "setup_scope": {
+    "message": "你要录制什么？"
+  },
+  "scope_cmp": {
+    "message": "一个组件"
+  },
+  "scope_cmpHint": {
+    "message": "独立测试：只包含它及其子组件"
+  },
+  "scope_app": {
+    "message": "整个应用"
+  },
+  "scope_appHint": {
+    "message": "从页面加载开始"
+  },
+  "cm_change": {
+    "message": "更换"
+  },
+  "cm_pickNow": {
+    "message": "在页面上选择组件"
+  },
+  "setup_hintPick": {
+    "message": "请先选择组件"
+  },
+  "tools_summary": {
+    "message": "工具"
+  },
+  "tools_sub": {
+    "message": "重放测试、诊断和详细信息"
+  },
+  "diag_heading": {
+    "message": "诊断"
+  },
+  "diag_short": {
+    "message": "检查此应用能否按组件录制，以及测试中将替换哪些内容。"
+  },
+  "diag_run": {
+    "message": "诊断此应用"
+  }
+}

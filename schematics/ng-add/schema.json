@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "NgTestRecorderNgAdd",
+  "title": "ng-test-recorder · ng add",
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "Proyecto de angular.json en el que se graba (por defecto, la única aplicación).",
+      "$default": { "$source": "projectName" }
+    },
+    "serveConfiguration": {
+      "type": "string",
+      "description": "Configuración de «ng serve» con la que se graba (development, mock…). Vacío = la de por defecto.",
+      "x-prompt": "¿Con qué configuración de «ng serve» quieres grabar? (vacío = la de por defecto; p. ej. development, mock)"
+    },
+    "recordingsDir": {
+      "type": "string",
+      "default": "src/ng-test-recorder/recordings",
+      "description": "Carpeta donde se guardan los tests grabados (relativa a la raíz del workspace).",
+      "x-prompt": "¿En qué carpeta se guardan los tests grabados?"
+    },
+    "browser": {
+      "type": "string",
+      "enum": ["cft", "chrome"],
+      "default": "cft",
+      "description": "Navegador para grabar.",
+      "x-prompt": {
+        "message": "¿Qué navegador se abre para grabar?",
+        "type": "list",
+        "items": [
+          { "value": "cft", "label": "Chrome for Testing (recomendado; se descarga la primera vez)" },
+          { "value": "chrome", "label": "Mi Chrome instalado (con un perfil propio para grabar)" }
+        ]
+      }
+    },
+    "commands": {
+      "type": "string",
+      "default": "",
+      "description": "Comandos que se lanzan a la vez que el servidor al grabar (separados por «;»), p. ej. un backend simulado.",
+      "x-prompt": "¿Algún comando que deba arrancar a la vez que la app al grabar? (separados por «;», vacío = ninguno)"
+    },
+    "script": {
+      "type": "string",
+      "default": "test:record",
+      "description": "Nombre del script de package.json que lanza la grabación."
+    },
+    "setupJest": {
+      "type": "boolean",
+      "default": true,
+      "description": "Si falta Jest, instalarlo y configurarlo con jest-preset-angular.",
+      "x-prompt": "Si el proyecto no tiene Jest, ¿lo instalo y configuro (jest + jest-preset-angular)?"
+    },
+    "skipInstall": { "type": "boolean", "default": false, "description": "No ejecutar npm install al terminar." }
+  }
+}

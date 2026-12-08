@@ -1,0 +1,728 @@
+{
+  "ext_name": {
+    "message": "ng test recorder"
+  },
+  "ext_description": {
+    "message": "Zeichnet echte Interaktionen in Angular-Apps auf und erzeugt deterministische Jest-Tests, die sie originalgetreu wiedergeben."
+  },
+  "cmd_toggle": {
+    "message": "Panel öffnen / Aufnahme beenden"
+  },
+  "panel_close": {
+    "message": "Panel schließen"
+  },
+  "steps_aria": {
+    "message": "Fortschritt"
+  },
+  "step_setup": {
+    "message": "Vorbereiten"
+  },
+  "step_record": {
+    "message": "Aufnehmen"
+  },
+  "step_result": {
+    "message": "Ergebnis"
+  },
+  "step_done": {
+    "message": "Test"
+  },
+  "loading": {
+    "message": "Wird geladen…"
+  },
+  "err_openFirst": {
+    "message": "Öffne zuerst {0}"
+  },
+  "path_whole": {
+    "message": "(gesamter Zustand)"
+  },
+  "perm_text": {
+    "message": "Zum Aufnehmen oder Abspielen braucht die Erweiterung Zugriff auf die Seiten: Sie lädt die App neu und folgt ihren iframes und der Anmeldung (Keycloak oder ein anderes SSO), die meist auf anderen Domains liegen. Die Abfrage erfolgt nur einmal, und nichts verlässt deinen Computer."
+  },
+  "perm_button": {
+    "message": "Zugriff gewähren…"
+  },
+  "perm_granted": {
+    "message": "Zugriff gewährt: Du kannst jetzt weitermachen"
+  },
+  "detect_none": {
+    "message": "Auf dieser Seite ist gerade keine Angular-App zu sehen."
+  },
+  "detect_noneHint": {
+    "message": "Wenn sie erst nach der Anmeldung erscheint (Keycloak…), kannst du trotzdem aufnehmen. Sie muss im <b>Entwicklungsmodus</b> ausgeliefert werden (ng serve)."
+  },
+  "detect_whereTop": {
+    "message": "auf der Hauptseite"
+  },
+  "detect_whereIframe": {
+    "message": "in einem iframe"
+  },
+  "detect_noDev": {
+    "message": "Angular {0} {1}, aber <b>nicht im Entwicklungsmodus</b> (kein <code>ng</code>-Objekt)."
+  },
+  "detect_noDevHint": {
+    "message": "Starte die App mit <code>ng serve</code>, um Komponenten als Ergebnis auswählen zu können."
+  },
+  "detect_searching": {
+    "message": "Suche Angular in diesem Tab…"
+  },
+  "detect_ok": {
+    "message": "Angular <b>{0}</b> im Entwicklungsmodus, {1}."
+  },
+  "detect_okDetail": {
+    "message": "<code>ng</code>-Objekt verfügbar · zone.js {0}"
+  },
+  "detect_zoneYes": {
+    "message": "vorhanden"
+  },
+  "detect_zoneNo": {
+    "message": "fehlt"
+  },
+  "info_summary": {
+    "message": "Details"
+  },
+  "info_record": {
+    "message": "Beim Klick auf <b>Aufnehmen</b> wird die Seite neu geladen und alles ab dem Laden erfasst: Netzwerk, iframes, Anmeldung mit Keycloak oder einem anderen SSO… Der Test beginnt beim letzten Laden der App."
+  },
+  "setup_lead": {
+    "message": "Nimm auf, was du in deiner Angular-App tust, und mach daraus einen Jest-Test, der es <mark>exakt</mark> wiedergibt."
+  },
+  "setup_name": {
+    "message": "Name des Tests"
+  },
+  "setup_namePh": {
+    "message": "z. B. Benutzer mit QA-Rolle anlegen"
+  },
+  "setup_desc": {
+    "message": "Beschreibung"
+  },
+  "setup_optional": {
+    "message": "(optional)"
+  },
+  "setup_descPh": {
+    "message": "Was er prüft und warum"
+  },
+  "setup_record": {
+    "message": "Aufnehmen"
+  },
+  "setup_reloading": {
+    "message": "Wird neu geladen…"
+  },
+  "setup_hintStop": {
+    "message": "zum Beenden: Alt+Shift+R"
+  },
+  "setup_hintName": {
+    "message": "gib ihm zuerst einen Namen"
+  },
+  "setup_or": {
+    "message": "oder"
+  },
+  "play_title": {
+    "message": "Gespeicherten Test abspielen"
+  },
+  "play_text": {
+    "message": "Lade eine <code>.json</code>, um in diesem Tab Schritt für Schritt zu sehen, was aufgenommen wurde (mit den aufgezeichneten Backend-Antworten)."
+  },
+  "play_load": {
+    "message": "Test laden (.json)"
+  },
+  "play_meta": {
+    "message": "{0} · {1} Ereignisse · {2} Anfragen · {3} Prüfung(en) · Format v{4}"
+  },
+  "play_here": {
+    "message": "Hier abspielen"
+  },
+  "play_otherOrigin": {
+    "message": "Er wurde auf {0} aufgenommen, und dieser Tab ist auf {1}."
+  },
+  "play_open": {
+    "message": "{0} öffnen"
+  },
+  "play_thenReopen": {
+    "message": "Öffne danach das Panel erneut und lade den Test."
+  },
+  "play_notRecording": {
+    "message": "das ist keine Aufnahme von ng test recorder"
+  },
+  "play_preparing": {
+    "message": "Wird vorbereitet…"
+  },
+  "rec_title": {
+    "message": "Aufnahme läuft…"
+  },
+  "rec_text": {
+    "message": "Benutze die Anwendung ganz normal. Alles wird erfasst: Klicks, Tastatur, Netzwerk, Timer…"
+  },
+  "rec_stop": {
+    "message": "Zum <b>Beenden</b> der Aufnahme klicke auf das Symbol der Erweiterung (oder <b>Alt+Shift+R</b>)."
+  },
+  "result_title": {
+    "message": "Was soll der Test prüfen?"
+  },
+  "result_meta": {
+    "message": "Aufnahme von {0} · {1} Ereignisse · {2} Anfragen"
+  },
+  "result_foreign": {
+    "message": "Es gab {0} Interaktion(en) in anderen iframes: Diese werden nicht wiedergegeben."
+  },
+  "result_element": {
+    "message": "HTML-Element"
+  },
+  "result_elementHint": {
+    "message": "Text, Wert, Attribute, HTML…"
+  },
+  "result_needsDev": {
+    "message": "Erfordert Angular im Entwicklungsmodus"
+  },
+  "result_component": {
+    "message": "Angular-Komponente"
+  },
+  "result_componentHint": {
+    "message": "jede Eigenschaft ihres Zustands"
+  },
+  "result_checks": {
+    "message": "Prüfungen ({0})"
+  },
+  "result_remove": {
+    "message": "Entfernen"
+  },
+  "result_none": {
+    "message": "Noch keine. Füge mindestens eine hinzu, damit der Test das Ergebnis prüft."
+  },
+  "result_generating": {
+    "message": "Wird erzeugt…"
+  },
+  "result_generate": {
+    "message": "Test erzeugen"
+  },
+  "result_discard": {
+    "message": "Verwerfen"
+  },
+  "result_warnings": {
+    "message": "Hinweise"
+  },
+  "result_confirmNoChecks": {
+    "message": "Keine Prüfungen · sicher? erneut klicken"
+  },
+  "confirm_again": {
+    "message": "Sicher? erneut klicken"
+  },
+  "match_equals": {
+    "message": "ist gleich"
+  },
+  "match_contains": {
+    "message": "enthält"
+  },
+  "choose_add": {
+    "message": "Prüfung hinzufügen"
+  },
+  "choose_other": {
+    "message": "Anderes wählen"
+  },
+  "choose_cancel": {
+    "message": "Abbrechen"
+  },
+  "choose_propTitle": {
+    "message": "Welche Eigenschaft soll ich prüfen?"
+  },
+  "choose_compTitle": {
+    "message": "Welche Eigenschaft von {0} soll ich prüfen?"
+  },
+  "choose_treeHint": {
+    "message": "Klicke auf eine Eigenschaft im Baum ({0} klappt auf)."
+  },
+  "tree_component": {
+    "message": "(Komponente)"
+  },
+  "exp_label": {
+    "message": "{0} von {1}"
+  },
+  "prop_text": {
+    "message": "Text (normalisierter textContent)"
+  },
+  "prop_value": {
+    "message": "Wert (value)"
+  },
+  "prop_checked": {
+    "message": "Angehakt (checked)"
+  },
+  "prop_selectedText": {
+    "message": "Ausgewählte Option (Text)"
+  },
+  "prop_disabled": {
+    "message": "Deaktiviert (disabled)"
+  },
+  "prop_html": {
+    "message": "Inneres HTML (normalisiert)"
+  },
+  "prop_childCount": {
+    "message": "Anzahl der Kindelemente"
+  },
+  "prop_attr": {
+    "message": "Attribut „{0}“"
+  },
+  "prop_exists": {
+    "message": "Existiert im DOM"
+  },
+  "done_preparing": {
+    "message": "JSON wird vorbereitet…"
+  },
+  "done_truncated": {
+    "message": "(Ansicht gekürzt; die heruntergeladene Datei ist vollständig)"
+  },
+  "done_title": {
+    "message": "Test fertig!"
+  },
+  "done_meta": {
+    "message": "{0} · {1} Prüfung(en) · {2} simulierte Anfragen · {3} Ereignisse"
+  },
+  "done_downloadJson": {
+    "message": "JSON herunterladen"
+  },
+  "done_launcherTitle": {
+    "message": "Universeller Jest-Launcher (ng-test-recorder.spec.ts)"
+  },
+  "done_downloadLauncher": {
+    "message": "Launcher laden"
+  },
+  "howto_title": {
+    "message": "So verwendest du es"
+  },
+  "howto_1": {
+    "message": "Kopiere <code>ng-test-recorder.spec.ts</code> nach <code>src/ng-test-recorder/</code> (nur einmal, gilt für alle Tests)."
+  },
+  "howto_2": {
+    "message": "Speichere dieses JSON in <code>src/ng-test-recorder/recordings/</code>. Jedes JSON ist ein Test."
+  },
+  "howto_3": {
+    "message": "Führe deine Jest-Tests aus: <code>npx jest ng-test-recorder</code>"
+  },
+  "howto_req": {
+    "message": "Voraussetzungen: jest-preset-angular und <code>\"target\": \"ES2016\"</code> in tsconfig.spec.json (dasselbe, das jest-preset-angular verlangt)."
+  },
+  "howto_special": {
+    "message": "Dieser Test braucht eine Einstellung"
+  },
+  "howto_specialTitle": {
+    "message": "Vor dem Ausführen: eine Einstellung im Launcher"
+  },
+  "howto_remoteWhat": {
+    "message": "Dieser Test verwendet Code aus dem Micro-Frontend {1} (geladen von {2}): {0}. Jest findet ihn nicht in deinem Projekt."
+  },
+  "howto_remoteWhere": {
+    "message": "Gib in <code>CONFIG</code> am Anfang von <code>ng-test-recorder.spec.ts</code> den Ordner des Micro-Frontend-Projekts an (relativ zum Stammverzeichnis deines Projekts):"
+  },
+  "howto_remotePath": {
+    "message": "pfad/zum/projekt/{0}"
+  },
+  "howto_remoteOnce": {
+    "message": "Einmal pro Launcher; gilt für alle Tests dieses Micro-Frontends. Lädst du einen neuen Launcher herunter, trage es erneut ein."
+  },
+  "done_warnings": {
+    "message": "Hinweise zur Aufnahme"
+  },
+  "done_viewJson": {
+    "message": "JSON der Aufnahme ansehen"
+  },
+  "done_replay": {
+    "message": "Wiedergabe ansehen"
+  },
+  "done_new": {
+    "message": "Neue Aufnahme"
+  },
+  "done_launcherError": {
+    "message": "Der Launcher konnte nicht erzeugt werden: {0}"
+  },
+  "toast_downloaded": {
+    "message": "Heruntergeladen: {0}"
+  },
+  "bridge_hookTimeout": {
+    "message": "Der Rekorder in diesem Frame hat nicht geantwortet."
+  },
+  "bridge_noHook": {
+    "message": "In diesem Frame gibt es keinen Rekorder."
+  },
+  "rec_badge": {
+    "message": "AUFNAHME"
+  },
+  "rec_noticeHint": {
+    "message": "zum Beenden auf das Symbol der Erweiterung klicken (oder Alt+Shift+R)"
+  },
+  "hook_warnWindowOpen": {
+    "message": "Die App hat window.open({0}) aufgerufen: Im Test liefert es null."
+  },
+  "hook_warnTimerCap": {
+    "message": "Zu viele Timer: Ab {0} wurden ihre echten Zeiten nicht aufgezeichnet."
+  },
+  "hook_warnLayoutCap": {
+    "message": "Zu viele Layout-Abfragen; ab {0} wurden sie nicht mehr aufgezeichnet."
+  },
+  "hook_warnNetCap": {
+    "message": "Die Aufzeichnung hat {0} MB an Netzwerkantworten überschritten: neuere wurden nicht gespeichert und der Test erhält sie leer. Zeichne einen kürzeren Ablauf auf."
+  },
+  "hook_warnCmCap": {
+    "message": "Die an der Komponentengrenze aufgezeichneten Werte haben {0} MB überschritten: neuere wurden nicht gespeichert. Zeichne einen kürzeren Ablauf auf."
+  },
+  "hook_warnDnd": {
+    "message": "HTML5-Drag-and-Drop wurde verwendet: jsdom implementiert es nicht, daher wird es nicht originalgetreu wiedergegeben."
+  },
+  "hook_warnBigFile": {
+    "message": "Eine ausgewählte Datei ist größer als 5 MB: Sie wurde ohne Inhalt aufgezeichnet."
+  },
+  "hook_warnMsgPorts": {
+    "message": "Es wurden Nachrichten mit MessagePort empfangen: Ports werden nicht wiedergegeben."
+  },
+  "hook_warnExtScript": {
+    "message": "Ein externes Skript wurde dynamisch geladen ({0}): Jest wird es nicht ausführen."
+  },
+  "hook_warnDiscarded": {
+    "message": "{0} frühere(s) Laden der Seite wurde(n) verworfen (zum Beispiel die Keycloak-Anmeldung). Der Test beginnt beim letzten Laden."
+  },
+  "hook_warnNoDoc": {
+    "message": "Das ursprüngliche HTML des Dokuments konnte nicht erfasst werden."
+  },
+  "hook_pickComponent": {
+    "message": "Klicke auf eine <b>Angular-Komponente</b> · <kbd>Esc</kbd> zum Abbrechen"
+  },
+  "hook_pickElement": {
+    "message": "Klicke auf ein <b>HTML-Element</b> · <kbd>Esc</kbd> zum Abbrechen"
+  },
+  "hook_pickLayers": {
+    "message": "Umschalt+Mausrad oder {0}/{1}: Ebene dahinter / davor"
+  },
+  "hook_pickFilter": {
+    "message": "Nur Tags:"
+  },
+  "hook_pickNoLoc": {
+    "message": "Das Element konnte nicht gefunden werden (liegt es in einem anderen iframe?)"
+  },
+  "hook_noRecording": {
+    "message": "In diesem Frame gibt es keine Aufnahme."
+  },
+  "hook_component": {
+    "message": "Komponente"
+  },
+  "player_viewport": {
+    "message": "Das Fenster ist {0} groß und war bei der Aufnahme {1}: Was von der Größe abhängt, kann anders aussehen."
+  },
+  "player_dialog": {
+    "message": "{0} stimmt nicht mit der Aufnahme überein."
+  },
+  "player_unrecordedReq": {
+    "message": "{0} war nicht in der Aufnahme (mit Netzwerkfehler beantwortet)."
+  },
+  "player_unrecorded": {
+    "message": "{0} war nicht in der Aufnahme."
+  },
+  "player_notFound": {
+    "message": "Schritt {0}: {1} wurde für „{2}“ nicht gefunden."
+  },
+  "player_files": {
+    "message": "Die ausgewählten Dateien konnten nicht wiedergegeben werden."
+  },
+  "player_screenDiffers": {
+    "message": "Schritt {0} ({1} auf {2}): Der Bildschirm weicht von der Aufnahme ab."
+  },
+  "player_expScreen": {
+    "message": "{0}: Der Bildschirm stimmt zum Zeitpunkt der Prüfung nicht mit der Aufnahme überein"
+  },
+  "player_expNoComp": {
+    "message": "{0}: Komponente {1} wurde nicht gefunden"
+  },
+  "player_expNoProp": {
+    "message": "{0}: Die Eigenschaft existiert nicht"
+  },
+  "player_expNoEl": {
+    "message": "{0}: Das Element wurde nicht gefunden"
+  },
+  "player_expMismatch": {
+    "message": "{0} — erwartet {1}, erhalten {2}"
+  },
+  "player_unused": {
+    "message": "{0} aufgezeichnete Anfrage(n) wurden während der Wiedergabe nicht gestellt."
+  },
+  "player_stopped": {
+    "message": "Wiedergabe bei Schritt {0} angehalten."
+  },
+  "player_stop": {
+    "message": "Stopp"
+  },
+  "player_results": {
+    "message": "Ergebnisse"
+  },
+  "player_close": {
+    "message": "Schließen"
+  },
+  "player_sumFail": {
+    "message": "Die Wiedergabe weicht von der Aufnahme ab ({0} Fehler)"
+  },
+  "player_sumOk": {
+    "message": "Wiedergabe beendet: {0} Prüfung(en) bestanden"
+  },
+  "player_check": {
+    "message": "Prüfung"
+  },
+  "action_recording": {
+    "message": "Aufnahme läuft… zum Beenden klicken"
+  },
+  "action_playing": {
+    "message": "Wiedergabe läuft… zum Beenden klicken"
+  },
+  "action_cantRun": {
+    "message": "ng test recorder kann auf dieser Seite nicht ausgeführt werden"
+  },
+  "err_otherTab": {
+    "message": "In einem anderen Tab läuft bereits eine Aufnahme."
+  },
+  "err_noAngular": {
+    "message": "In diesem Tab wurde keine aufgenommene Angular-Anwendung erkannt. Wird sie im Entwicklungsmodus ausgeliefert (ng serve)?"
+  },
+  "err_export": {
+    "message": "Die Aufnahme konnte nicht exportiert werden."
+  },
+  "err_badJson": {
+    "message": "Die Datei ist kein gültiges JSON."
+  },
+  "err_notRecording": {
+    "message": "Das JSON ist keine Aufnahme von ng test recorder."
+  },
+  "err_iframeRecording": {
+    "message": "Diese Aufnahme wurde in einem iframe gemacht: Der Player unterstützt nur Apps auf der Hauptseite."
+  },
+  "err_stopFirst": {
+    "message": "Beende zuerst die laufende Aufnahme."
+  },
+  "err_tooBig": {
+    "message": "Die Aufnahme passt nicht in den sessionStorage ({0})."
+  },
+  "err_prepare": {
+    "message": "Die Seite konnte nicht vorbereitet werden: {0}"
+  },
+  "err_reloaded": {
+    "message": "Die Seite wurde vor dem Ende neu geladen: Die Aufnahme ging verloren. Nimm erneut auf."
+  },
+  "err_noLast": {
+    "message": "In diesem Tab wurde noch keine Aufnahme erzeugt."
+  },
+  "err_template": {
+    "message": "die Launcher-Vorlage ist beschädigt"
+  },
+  "perm_pageTitle": {
+    "message": "Zugriff auf Seiten"
+  },
+  "perm_pageIntro": {
+    "message": "Zum <b>Aufnehmen</b> und <b>Abspielen</b> von Tests muss ng test recorder die Seiten, die du währenddessen besuchst, lesen und ändern können:"
+  },
+  "perm_pageWhy1": {
+    "message": "Er lädt die App neu und nimmt sie von Anfang an auf (Netzwerk, Timer, Ereignisse…);"
+  },
+  "perm_pageWhy2": {
+    "message": "er folgt iframes und der Anmeldung (Keycloak oder ein anderes SSO), die meist auf anderen Domains liegen;"
+  },
+  "perm_pageWhy3": {
+    "message": "beim Abspielen ersetzt er Backend-Aufrufe durch die aufgezeichneten Antworten."
+  },
+  "perm_pagePrivacy": {
+    "message": "Er wird nur aktiv, wenn du es im Panel anforderst. Alles bleibt auf deinem Computer: Die Erweiterung sendet keine Daten an einen Server. Du kannst die Berechtigung jederzeit unter chrome://extensions widerrufen."
+  },
+  "perm_pageGrant": {
+    "message": "Zugriff gewähren"
+  },
+  "perm_pageCancel": {
+    "message": "Jetzt nicht"
+  },
+  "perm_pageDenied": {
+    "message": "Der Zugriff wurde nicht gewährt. Ohne ihn ist weder Aufnehmen noch Abspielen möglich."
+  },
+  "diag_link": {
+    "message": "Funktioniert der Komponentenmodus in dieser App? Diagnose starten"
+  },
+  "diag_name": {
+    "message": "Diagnose des Komponentenmodus"
+  },
+  "diag_title": {
+    "message": "Diagnose: Komponente wählen"
+  },
+  "diag_text": {
+    "message": "Das Laden der App wurde aufgezeichnet. Klicke auf die Komponente, die du isoliert testen möchtest, und ich sage dir, ob sie an ihrer Grenze aufgezeichnet werden kann."
+  },
+  "diag_pick": {
+    "message": "Komponente wählen"
+  },
+  "diag_noReport": {
+    "message": "Der Bericht konnte nicht erstellt werden."
+  },
+  "diag_noDev": {
+    "message": "Die App läuft nicht im Entwicklungsmodus (kein ng-Objekt): Starte sie mit ng serve."
+  },
+  "diag_ng": {
+    "message": "Angular {0} im Entwicklungsmodus."
+  },
+  "diag_defs": {
+    "message": "Beim Laden erfasste Definitionen: {0} Komponenten, {1} Services, {2} Direktiven, {3} Pipes, {4} Module."
+  },
+  "diag_missed": {
+    "message": "{0} Komponente(n) auf dem Bildschirm wurden bei ihrer Definition nicht erfasst (z. B. {1}). Meist stammen sie aus Bibliotheken mit nativen Klassenfeldern."
+  },
+  "diag_missedNone": {
+    "message": "Alle Komponenten auf dem Bildschirm wurden bei ihrer Definition erfasst."
+  },
+  "diag_noComp": {
+    "message": "Die gewählte Komponente konnte nicht analysiert werden."
+  },
+  "diag_comp": {
+    "message": "Komponente: {0} <{1}>"
+  },
+  "diag_standalone": {
+    "message": "standalone"
+  },
+  "diag_module": {
+    "message": "in einem NgModule deklariert"
+  },
+  "diag_compMissed": {
+    "message": "Die Definition dieser Komponente wurde beim Laden nicht erfasst: Sie könnte nicht ab ihrer Erstellung aufgezeichnet werden."
+  },
+  "diag_io": {
+    "message": "Inputs: {0} · Outputs: {1}"
+  },
+  "diag_tokens": {
+    "message": "Injiziert: {0}"
+  },
+  "diag_tokensNone": {
+    "message": "Sie injiziert keine Abhängigkeiten."
+  },
+  "diag_svcOk": {
+    "message": "{0} (Feld „{1}“): sichtbarer Service; er wird an der Grenze aufgezeichnet."
+  },
+  "diag_svcProxy": {
+    "message": "{0} (Feld „{1}“): Bibliotheks-Service, bei der Definition nicht erfasst; er wird über einen Proxy aufgezeichnet (nur Aufrufe im Konstruktor gingen verloren)."
+  },
+  "diag_token": {
+    "message": "{0}: Token oder Wert, der kein sichtbarer Service ist; sein Wert wird erfasst."
+  },
+  "diag_children": {
+    "message": "Angular-Kinder: {0}"
+  },
+  "diag_childrenMissed": {
+    "message": "Bei der Definition nicht erfasste Kinder: {0}. Ihre Service-Aufrufe würden über einen Proxy aufgezeichnet."
+  },
+  "diag_wc": {
+    "message": "Web Components darin: {0}. Ihr Inneres wird nicht wiedergegeben, die Ereignisse, die sie auslösen, schon."
+  },
+  "diag_iframes": {
+    "message": "iframes darin: {0}. Ihr Inhalt wird nicht wiedergegeben, ihre Nachrichten schon."
+  },
+  "diag_projection": {
+    "message": "Sie nutzt projizierten Inhalt (ng-content): Er wird als statisches HTML nachgebildet."
+  },
+  "diag_reportTitle": {
+    "message": "Diagnosebericht"
+  },
+  "diag_verdict_ok": {
+    "message": "Kompatibel: Diese Komponente kann an ihrer Grenze aufgezeichnet werden."
+  },
+  "diag_verdict_warn": {
+    "message": "Kompatibel mit Hinweisen: Prüfe die mit „!“ markierten Punkte."
+  },
+  "diag_verdict_bad": {
+    "message": "Es gibt Hindernisse: Prüfe die mit {0} markierten Punkte."
+  },
+  "diag_copy": {
+    "message": "Bericht kopieren"
+  },
+  "diag_copied": {
+    "message": "Bericht kopiert"
+  },
+  "diag_done": {
+    "message": "Fertig"
+  },
+  "cm_pick": {
+    "message": "Nur eine Komponente testen…"
+  },
+  "cm_target": {
+    "message": "Zu testende Komponente: {0}"
+  },
+  "cm_clear": {
+    "message": "Komponente entfernen (Anwendungstest)"
+  },
+  "cm_hint": {
+    "message": "Sie wird an ihrer Grenze aufgezeichnet: Der Test bindet nur diese Komponente (mit ihren Kindern) ein und ersetzt ihre Services durch das Aufgezeichnete."
+  },
+  "cm_pickBanner": {
+    "message": "Klicke auf die Komponente, die du testen willst · Esc zum Abbrechen"
+  },
+  "pick_layersHint": {
+    "message": "Umschalt+Mausrad oder {0}/{1}: Komponente dahinter / davor"
+  },
+  "pick_filterOn": {
+    "message": "Nur Tags:"
+  },
+  "pick_noMatch": {
+    "message": "Hier passt keine Komponente zum Filter"
+  },
+  "pick_filterPh": {
+    "message": "optional: app-user, mfe-*, *-card"
+  },
+  "pick_filterTitle": {
+    "message": "Auswahl nach Tag filtern"
+  },
+  "pick_filterText": {
+    "message": "Beim Auswählen der zu testenden Komponente oder einer Prüfung werden nur Elemente mit passendem Tag hervorgehoben und auswählbar. Praktisch, wenn das Gesuchte von vielen anderen verdeckt ist. Leer lassen, um nicht zu filtern."
+  },
+  "pick_remoteTitle": {
+    "message": "Das zeichnet das Micro-Frontend „{0}“"
+  },
+  "pick_remoteText": {
+    "message": "Es liegt innerhalb von {0}. Der Jest-Test lädt das Micro-Frontend nicht; diese Prüfung läuft nur bei der Wiedergabe im Browser, Jest überspringt sie mit einem Hinweis. Um sie in Jest zu prüfen, nimm einen Test auf, dessen zu testende Komponente die des Micro-Frontends ist."
+  },
+  "exp_remoteOnly": {
+    "message": "Aus dem Micro-Frontend „{0}“: nur bei der Wiedergabe im Browser geprüft, nicht in Jest"
+  },
+  "cm_mode": {
+    "message": "Komponentenmodus: {0}"
+  },
+  "cm_noNg": {
+    "message": "Keine Komponente wählbar: Die App läuft nicht im Entwicklungsmodus (kein ng-Objekt)."
+  },
+  "hook_cmNoTarget": {
+    "message": "Die Komponente {0} wurde in der Aufnahme nicht gefunden: Es wurde ein Anwendungstest erzeugt."
+  },
+  "setup_scope": {
+    "message": "Was nimmst du auf?"
+  },
+  "scope_cmp": {
+    "message": "Eine Komponente"
+  },
+  "scope_cmpHint": {
+    "message": "isolierter Test: nur sie und ihre Kinder"
+  },
+  "scope_app": {
+    "message": "Die ganze Anwendung"
+  },
+  "scope_appHint": {
+    "message": "ab dem Laden der Seite"
+  },
+  "cm_change": {
+    "message": "Ändern"
+  },
+  "cm_pickNow": {
+    "message": "Komponente auf der Seite wählen"
+  },
+  "setup_hintPick": {
+    "message": "wähle zuerst die Komponente"
+  },
+  "tools_summary": {
+    "message": "Werkzeuge"
+  },
+  "tools_sub": {
+    "message": "Test abspielen, Diagnose und Details"
+  },
+  "diag_heading": {
+    "message": "Diagnose"
+  },
+  "diag_short": {
+    "message": "Prüft, ob diese App pro Komponente aufgenommen werden kann und was im Test ersetzt wird."
+  },
+  "diag_run": {
+    "message": "Diese App diagnostizieren"
+  }
+}

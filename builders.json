@@ -1,0 +1,10 @@
+{
+  "$schema": "../../node_modules/@angular-devkit/architect/src/builders-schema.json",
+  "builders": {
+    "record": {
+      "implementation": "./builders/record/index.js",
+      "schema": "./builders/record/schema.json",
+      "description": "Levanta la app con el servidor de desarrollo instrumentado, abre un navegador con el panel de grabación y guarda cada test grabado que pase con el Jest del proyecto."
+    }
+  }
+}

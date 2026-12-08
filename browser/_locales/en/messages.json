@@ -1,0 +1,728 @@
+{
+  "ext_name": {
+    "message": "ng test recorder"
+  },
+  "ext_description": {
+    "message": "Record real interactions in Angular apps and generate deterministic Jest tests that replay them faithfully."
+  },
+  "cmd_toggle": {
+    "message": "Open the panel / stop recording"
+  },
+  "panel_close": {
+    "message": "Close panel"
+  },
+  "steps_aria": {
+    "message": "Progress"
+  },
+  "step_setup": {
+    "message": "Prepare"
+  },
+  "step_record": {
+    "message": "Record"
+  },
+  "step_result": {
+    "message": "Result"
+  },
+  "step_done": {
+    "message": "Test"
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "err_openFirst": {
+    "message": "Open {0} first"
+  },
+  "path_whole": {
+    "message": "(whole state)"
+  },
+  "perm_text": {
+    "message": "To record or replay, the extension needs access to pages: it reloads the app and follows its iframes and the sign-in (Keycloak or another SSO), which usually live on other domains. You are only asked once and nothing leaves your computer."
+  },
+  "perm_button": {
+    "message": "Grant access…"
+  },
+  "perm_granted": {
+    "message": "Access granted: you can continue now"
+  },
+  "detect_none": {
+    "message": "I can't see any Angular app on this page right now."
+  },
+  "detect_noneHint": {
+    "message": "If it appears after signing in (Keycloak…), you can record anyway. It must be served in <b>development mode</b> (ng serve)."
+  },
+  "detect_whereTop": {
+    "message": "on the main page"
+  },
+  "detect_whereIframe": {
+    "message": "inside an iframe"
+  },
+  "detect_noDev": {
+    "message": "Angular {0} {1}, but <b>not in development mode</b> (no <code>ng</code> object)."
+  },
+  "detect_noDevHint": {
+    "message": "Serve the app with <code>ng serve</code> to be able to pick components as results."
+  },
+  "detect_searching": {
+    "message": "Looking for Angular in this tab…"
+  },
+  "detect_ok": {
+    "message": "Angular <b>{0}</b> in development mode, {1}."
+  },
+  "detect_okDetail": {
+    "message": "<code>ng</code> object available · zone.js {0}"
+  },
+  "detect_zoneYes": {
+    "message": "present"
+  },
+  "detect_zoneNo": {
+    "message": "missing"
+  },
+  "info_summary": {
+    "message": "Details"
+  },
+  "info_record": {
+    "message": "When you press <b>Record</b> the page reloads and everything is captured from the load: network, iframes, sign-in with Keycloak or another SSO… The test starts at the app's last load."
+  },
+  "setup_lead": {
+    "message": "Record what you do in your Angular app and turn it into a Jest test that replays it <mark>exactly</mark>."
+  },
+  "setup_name": {
+    "message": "Test name"
+  },
+  "setup_namePh": {
+    "message": "e.g. Sign up a user with the QA role"
+  },
+  "setup_desc": {
+    "message": "Description"
+  },
+  "setup_optional": {
+    "message": "(optional)"
+  },
+  "setup_descPh": {
+    "message": "What it checks and why"
+  },
+  "setup_record": {
+    "message": "Record"
+  },
+  "setup_reloading": {
+    "message": "Reloading…"
+  },
+  "setup_hintStop": {
+    "message": "to stop: Alt+Shift+R"
+  },
+  "setup_hintName": {
+    "message": "give it a name first"
+  },
+  "setup_or": {
+    "message": "or"
+  },
+  "play_title": {
+    "message": "Replay a saved test"
+  },
+  "play_text": {
+    "message": "Load a <code>.json</code> to watch, step by step in this tab, what was recorded (with the recorded backend responses)."
+  },
+  "play_load": {
+    "message": "Load test (.json)"
+  },
+  "play_meta": {
+    "message": "{0} · {1} events · {2} requests · {3} check(s) · format v{4}"
+  },
+  "play_here": {
+    "message": "Replay here"
+  },
+  "play_otherOrigin": {
+    "message": "It was recorded on {0} and this tab is on {1}."
+  },
+  "play_open": {
+    "message": "Open {0}"
+  },
+  "play_thenReopen": {
+    "message": "Then open the panel again and load the test."
+  },
+  "play_notRecording": {
+    "message": "it is not an ng test recorder recording"
+  },
+  "play_preparing": {
+    "message": "Preparing…"
+  },
+  "rec_title": {
+    "message": "Recording…"
+  },
+  "rec_text": {
+    "message": "Use the app as usual. Everything is captured: clicks, keyboard, network, timers…"
+  },
+  "rec_stop": {
+    "message": "To <b>stop</b> recording, click the extension icon (or press <b>Alt+Shift+R</b>)."
+  },
+  "result_title": {
+    "message": "What should the test check?"
+  },
+  "result_meta": {
+    "message": "Recording of {0} · {1} events · {2} requests"
+  },
+  "result_foreign": {
+    "message": "There were {0} interaction(s) inside other iframes: those are not replayed."
+  },
+  "result_element": {
+    "message": "HTML element"
+  },
+  "result_elementHint": {
+    "message": "text, value, attributes, HTML…"
+  },
+  "result_needsDev": {
+    "message": "Requires Angular in development mode"
+  },
+  "result_component": {
+    "message": "Angular component"
+  },
+  "result_componentHint": {
+    "message": "any property of its state"
+  },
+  "result_checks": {
+    "message": "Checks ({0})"
+  },
+  "result_remove": {
+    "message": "Remove"
+  },
+  "result_none": {
+    "message": "None yet. Add at least one so the test verifies the result."
+  },
+  "result_generating": {
+    "message": "Generating…"
+  },
+  "result_generate": {
+    "message": "Generate test"
+  },
+  "result_discard": {
+    "message": "Discard"
+  },
+  "result_warnings": {
+    "message": "Warnings"
+  },
+  "result_confirmNoChecks": {
+    "message": "No checks · sure? click again"
+  },
+  "confirm_again": {
+    "message": "Sure? click again"
+  },
+  "match_equals": {
+    "message": "equals"
+  },
+  "match_contains": {
+    "message": "contains"
+  },
+  "choose_add": {
+    "message": "Add check"
+  },
+  "choose_other": {
+    "message": "Pick another"
+  },
+  "choose_cancel": {
+    "message": "Cancel"
+  },
+  "choose_propTitle": {
+    "message": "Which property should I check?"
+  },
+  "choose_compTitle": {
+    "message": "Which property of {0} should I check?"
+  },
+  "choose_treeHint": {
+    "message": "Click a property in the tree ({0} expands)."
+  },
+  "tree_component": {
+    "message": "(component)"
+  },
+  "exp_label": {
+    "message": "{0} of {1}"
+  },
+  "prop_text": {
+    "message": "Text (normalized textContent)"
+  },
+  "prop_value": {
+    "message": "Value (value)"
+  },
+  "prop_checked": {
+    "message": "Checked (checked)"
+  },
+  "prop_selectedText": {
+    "message": "Selected option (text)"
+  },
+  "prop_disabled": {
+    "message": "Disabled (disabled)"
+  },
+  "prop_html": {
+    "message": "Inner HTML (normalized)"
+  },
+  "prop_childCount": {
+    "message": "Number of child elements"
+  },
+  "prop_attr": {
+    "message": "Attribute “{0}”"
+  },
+  "prop_exists": {
+    "message": "Exists in the DOM"
+  },
+  "done_preparing": {
+    "message": "Preparing the JSON…"
+  },
+  "done_truncated": {
+    "message": "(view truncated; the downloaded file is complete)"
+  },
+  "done_title": {
+    "message": "Test ready!"
+  },
+  "done_meta": {
+    "message": "{0} · {1} check(s) · {2} mocked requests · {3} events"
+  },
+  "done_downloadJson": {
+    "message": "Download JSON"
+  },
+  "done_launcherTitle": {
+    "message": "Universal Jest launcher (ng-test-recorder.spec.ts)"
+  },
+  "done_downloadLauncher": {
+    "message": "Download launcher"
+  },
+  "howto_title": {
+    "message": "How to use it"
+  },
+  "howto_1": {
+    "message": "Copy <code>ng-test-recorder.spec.ts</code> to <code>src/ng-test-recorder/</code> (only once, it works for every test)."
+  },
+  "howto_2": {
+    "message": "Save this JSON in <code>src/ng-test-recorder/recordings/</code>. Each JSON is one test."
+  },
+  "howto_3": {
+    "message": "Run your Jest tests: <code>npx jest ng-test-recorder</code>"
+  },
+  "howto_req": {
+    "message": "Requirements: jest-preset-angular and <code>\"target\": \"ES2016\"</code> in tsconfig.spec.json (the same one jest-preset-angular asks for)."
+  },
+  "howto_special": {
+    "message": "This test needs a setting to work"
+  },
+  "howto_specialTitle": {
+    "message": "Before running it: one setting in the launcher"
+  },
+  "howto_remoteWhat": {
+    "message": "This test uses code from the micro-frontend {1} (loaded from {2}): {0}. Jest does not have it in your project."
+  },
+  "howto_remoteWhere": {
+    "message": "In <code>CONFIG</code>, at the top of <code>ng-test-recorder.spec.ts</code>, set the folder of the micro-frontend project (relative to your project root):"
+  },
+  "howto_remotePath": {
+    "message": "path/to/{0}/project"
+  },
+  "howto_remoteOnce": {
+    "message": "Set it once per launcher; it applies to every test of that micro-frontend. If you download a new launcher, set it again."
+  },
+  "done_warnings": {
+    "message": "Recording warnings"
+  },
+  "done_viewJson": {
+    "message": "View the recording JSON"
+  },
+  "done_replay": {
+    "message": "Watch replay"
+  },
+  "done_new": {
+    "message": "New recording"
+  },
+  "done_launcherError": {
+    "message": "Could not build the launcher: {0}"
+  },
+  "toast_downloaded": {
+    "message": "Downloaded: {0}"
+  },
+  "bridge_hookTimeout": {
+    "message": "The recorder in this frame did not respond."
+  },
+  "bridge_noHook": {
+    "message": "There is no recorder in this frame."
+  },
+  "rec_badge": {
+    "message": "RECORDING"
+  },
+  "rec_noticeHint": {
+    "message": "click the extension icon (or press Alt+Shift+R) to stop"
+  },
+  "hook_warnWindowOpen": {
+    "message": "The app called window.open({0}): in the test it will return null."
+  },
+  "hook_warnTimerCap": {
+    "message": "Too many timers: from {0} on, their real timings were not recorded."
+  },
+  "hook_warnLayoutCap": {
+    "message": "Too many layout reads; from {0} on they were no longer recorded."
+  },
+  "hook_warnNetCap": {
+    "message": "The recording exceeded {0} MB of network responses: newer ones were not saved and the test will receive them empty. Record a shorter session."
+  },
+  "hook_warnCmCap": {
+    "message": "Values recorded at the component boundary exceeded {0} MB: newer ones were not saved. Record a shorter session."
+  },
+  "hook_warnDnd": {
+    "message": "HTML5 drag and drop was used: jsdom does not implement it, so it will not be replayed faithfully."
+  },
+  "hook_warnBigFile": {
+    "message": "A selected file is larger than 5 MB: it was recorded without its content."
+  },
+  "hook_warnMsgPorts": {
+    "message": "Messages with MessagePort were received: ports are not replayed."
+  },
+  "hook_warnExtScript": {
+    "message": "An external script was loaded dynamically ({0}): Jest will not run it."
+  },
+  "hook_warnDiscarded": {
+    "message": "{0} earlier page load(s) were discarded (for example, the Keycloak login). The test starts at the last load."
+  },
+  "hook_warnNoDoc": {
+    "message": "The document's initial HTML could not be captured."
+  },
+  "hook_pickComponent": {
+    "message": "Click an <b>Angular component</b> · <kbd>Esc</kbd> to cancel"
+  },
+  "hook_pickElement": {
+    "message": "Click an <b>HTML element</b> · <kbd>Esc</kbd> to cancel"
+  },
+  "hook_pickLayers": {
+    "message": "Shift+wheel or {0}/{1}: layer behind / in front"
+  },
+  "hook_pickFilter": {
+    "message": "Only tags:"
+  },
+  "hook_pickNoLoc": {
+    "message": "The element could not be located (is it inside another iframe?)"
+  },
+  "hook_noRecording": {
+    "message": "There is no recording in this frame."
+  },
+  "hook_component": {
+    "message": "Component"
+  },
+  "player_viewport": {
+    "message": "The window is {0} and it was {1} when recording: anything that depends on size may look different."
+  },
+  "player_dialog": {
+    "message": "{0} does not match the recording."
+  },
+  "player_unrecordedReq": {
+    "message": "{0} was not in the recording (answered with a network error)."
+  },
+  "player_unrecorded": {
+    "message": "{0} was not in the recording."
+  },
+  "player_notFound": {
+    "message": "Step {0}: {1} was not found for “{2}”."
+  },
+  "player_files": {
+    "message": "The selected files could not be replayed."
+  },
+  "player_screenDiffers": {
+    "message": "Step {0} ({1} on {2}): the screen differs from the recording."
+  },
+  "player_expScreen": {
+    "message": "{0}: the screen does not match the recording at the moment of the assertion"
+  },
+  "player_expNoComp": {
+    "message": "{0}: component {1} was not found"
+  },
+  "player_expNoProp": {
+    "message": "{0}: the property does not exist"
+  },
+  "player_expNoEl": {
+    "message": "{0}: the element was not found"
+  },
+  "player_expMismatch": {
+    "message": "{0} — expected {1}, got {2}"
+  },
+  "player_unused": {
+    "message": "{0} recorded request(s) were not made during the replay."
+  },
+  "player_stopped": {
+    "message": "Replay stopped at step {0}."
+  },
+  "player_stop": {
+    "message": "Stop"
+  },
+  "player_results": {
+    "message": "Results"
+  },
+  "player_close": {
+    "message": "Close"
+  },
+  "player_sumFail": {
+    "message": "The replay differs from the recording ({0} failure(s))"
+  },
+  "player_sumOk": {
+    "message": "Replay finished: {0} check(s) passed"
+  },
+  "player_check": {
+    "message": "check"
+  },
+  "action_recording": {
+    "message": "Recording… click to stop"
+  },
+  "action_playing": {
+    "message": "Replaying… click to stop"
+  },
+  "action_cantRun": {
+    "message": "ng test recorder cannot run on this page"
+  },
+  "err_otherTab": {
+    "message": "A recording is already in progress in another tab."
+  },
+  "err_noAngular": {
+    "message": "No recorded Angular application was detected in this tab. Is it served in development mode (ng serve)?"
+  },
+  "err_export": {
+    "message": "The recording could not be exported."
+  },
+  "err_badJson": {
+    "message": "The file is not valid JSON."
+  },
+  "err_notRecording": {
+    "message": "The JSON is not an ng test recorder recording."
+  },
+  "err_iframeRecording": {
+    "message": "This recording was made inside an iframe: the player only supports apps on the main page."
+  },
+  "err_stopFirst": {
+    "message": "Stop the current recording first."
+  },
+  "err_tooBig": {
+    "message": "The recording does not fit in sessionStorage ({0})."
+  },
+  "err_prepare": {
+    "message": "Could not prepare the page: {0}"
+  },
+  "err_reloaded": {
+    "message": "The page reloaded before finishing: the recording was lost. Record again."
+  },
+  "err_noLast": {
+    "message": "No recording has been generated in this tab."
+  },
+  "err_template": {
+    "message": "the launcher template is damaged"
+  },
+  "perm_pageTitle": {
+    "message": "Access to pages"
+  },
+  "perm_pageIntro": {
+    "message": "To <b>record</b> and <b>replay</b> tests, ng test recorder needs to read and change the pages you visit while you use it:"
+  },
+  "perm_pageWhy1": {
+    "message": "it reloads the app and records it from the start (network, timers, events…);"
+  },
+  "perm_pageWhy2": {
+    "message": "it follows iframes and the sign-in (Keycloak or another SSO), which usually live on other domains;"
+  },
+  "perm_pageWhy3": {
+    "message": "when replaying, it replaces backend calls with the recorded responses."
+  },
+  "perm_pagePrivacy": {
+    "message": "It only acts when you ask it to from the panel. Everything stays on your computer: the extension sends no data to any server. You can revoke the permission at any time in chrome://extensions."
+  },
+  "perm_pageGrant": {
+    "message": "Grant access"
+  },
+  "perm_pageCancel": {
+    "message": "Not now"
+  },
+  "perm_pageDenied": {
+    "message": "Access was not granted. Without it you cannot record or replay."
+  },
+  "diag_link": {
+    "message": "Will component mode work in this app? Run a diagnostic"
+  },
+  "diag_name": {
+    "message": "component mode diagnostic"
+  },
+  "diag_title": {
+    "message": "Diagnostic: pick the component"
+  },
+  "diag_text": {
+    "message": "The app load has been recorded. Click the component you would like to test in isolation and I will tell you whether it can be recorded at its boundary."
+  },
+  "diag_pick": {
+    "message": "Pick component"
+  },
+  "diag_noReport": {
+    "message": "The report could not be generated."
+  },
+  "diag_noDev": {
+    "message": "The app is not in development mode (no ng object): serve it with ng serve."
+  },
+  "diag_ng": {
+    "message": "Angular {0} in development mode."
+  },
+  "diag_defs": {
+    "message": "Definitions captured on load: {0} components, {1} services, {2} directives, {3} pipes, {4} modules."
+  },
+  "diag_missed": {
+    "message": "{0} component(s) on screen were not seen when defined (e.g. {1}). They usually come from libraries compiled with native class fields."
+  },
+  "diag_missedNone": {
+    "message": "Every component on screen was seen when defined."
+  },
+  "diag_noComp": {
+    "message": "The selected component could not be analysed."
+  },
+  "diag_comp": {
+    "message": "Component: {0} <{1}>"
+  },
+  "diag_standalone": {
+    "message": "standalone"
+  },
+  "diag_module": {
+    "message": "declared in an NgModule"
+  },
+  "diag_compMissed": {
+    "message": "This component's definition was not seen on load: it could not be recorded from its creation."
+  },
+  "diag_io": {
+    "message": "Inputs: {0} · Outputs: {1}"
+  },
+  "diag_tokens": {
+    "message": "Injects: {0}"
+  },
+  "diag_tokensNone": {
+    "message": "It injects no dependencies."
+  },
+  "diag_svcOk": {
+    "message": "{0} (field “{1}”): visible service; it will be recorded at the boundary."
+  },
+  "diag_svcProxy": {
+    "message": "{0} (field “{1}”): library service not seen when defined; it will be recorded through a proxy (only calls made in the constructor would be lost)."
+  },
+  "diag_token": {
+    "message": "{0}: token or value that is not a visible service; its value will be captured."
+  },
+  "diag_children": {
+    "message": "Angular children: {0}"
+  },
+  "diag_childrenMissed": {
+    "message": "Children not seen when defined: {0}. Their service calls would be recorded through a proxy."
+  },
+  "diag_wc": {
+    "message": "Web components inside: {0}. Their internals will not be replayed; the events they emit will."
+  },
+  "diag_iframes": {
+    "message": "iframes inside: {0}. Their content will not be replayed; their messages will."
+  },
+  "diag_projection": {
+    "message": "It uses projected content (ng-content): it will be recreated as static HTML."
+  },
+  "diag_reportTitle": {
+    "message": "Diagnostic report"
+  },
+  "diag_verdict_ok": {
+    "message": "Compatible: this component can be recorded at its boundary."
+  },
+  "diag_verdict_warn": {
+    "message": "Compatible with warnings: check the items marked “!”."
+  },
+  "diag_verdict_bad": {
+    "message": "There are blockers: check the items marked {0}."
+  },
+  "diag_copy": {
+    "message": "Copy report"
+  },
+  "diag_copied": {
+    "message": "Report copied"
+  },
+  "diag_done": {
+    "message": "Finish"
+  },
+  "cm_pick": {
+    "message": "Test a single component…"
+  },
+  "cm_target": {
+    "message": "Component under test: {0}"
+  },
+  "cm_clear": {
+    "message": "Remove the component (application test)"
+  },
+  "cm_hint": {
+    "message": "It is recorded at its boundary: the test mounts only this component (with its children) and replaces its services with what was recorded."
+  },
+  "cm_pickBanner": {
+    "message": "Click the component you want to test · Esc to cancel"
+  },
+  "pick_layersHint": {
+    "message": "Shift+wheel or {0}/{1}: component behind / in front"
+  },
+  "pick_filterOn": {
+    "message": "Only tags:"
+  },
+  "pick_noMatch": {
+    "message": "No component here matches the filter"
+  },
+  "pick_filterPh": {
+    "message": "optional: app-user, mfe-*, *-card"
+  },
+  "pick_filterTitle": {
+    "message": "Filter the picker by tag"
+  },
+  "pick_filterText": {
+    "message": "When choosing the component to test or a check, only elements whose tag matches are highlighted and can be picked. Useful when what you want is covered by many others. Leave it empty for no filter."
+  },
+  "pick_remoteTitle": {
+    "message": "This is rendered by the micro-frontend “{0}”"
+  },
+  "pick_remoteText": {
+    "message": "It is inside {0}. The Jest test does not load the micro-frontend, so this check only runs when replaying in the browser; Jest skips it with a warning. To check it in Jest, record a test whose component under test is the micro-frontend’s component."
+  },
+  "exp_remoteOnly": {
+    "message": "From the micro-frontend “{0}”: only checked when replaying in the browser, not in Jest"
+  },
+  "cm_mode": {
+    "message": "Component mode: {0}"
+  },
+  "cm_noNg": {
+    "message": "A component cannot be picked: the app is not in development mode (no ng object)."
+  },
+  "hook_cmNoTarget": {
+    "message": "Component {0} was not found during the recording: an application test was generated."
+  },
+  "setup_scope": {
+    "message": "What are you recording?"
+  },
+  "scope_cmp": {
+    "message": "A component"
+  },
+  "scope_cmpHint": {
+    "message": "isolated test: just it and its children"
+  },
+  "scope_app": {
+    "message": "The whole app"
+  },
+  "scope_appHint": {
+    "message": "from page load"
+  },
+  "cm_change": {
+    "message": "Change"
+  },
+  "cm_pickNow": {
+    "message": "Pick the component on the page"
+  },
+  "setup_hintPick": {
+    "message": "pick the component first"
+  },
+  "tools_summary": {
+    "message": "Tools"
+  },
+  "tools_sub": {
+    "message": "replay a test, diagnostic and details"
+  },
+  "diag_heading": {
+    "message": "Diagnostic"
+  },
+  "diag_short": {
+    "message": "Checks whether this app can be recorded by component and what will be replaced in the test."
+  },
+  "diag_run": {
+    "message": "Diagnose this app"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "ng-test-recorder: grabar tests",
+  "type": "object",
+  "properties": {
+    "serveTarget": {
+      "type": "string",
+      "description": "Target de ng serve con el que se graba (proyecto:serve[:configuración])."
+    },
+    "recordingsDir": {
+      "type": "string",
+      "default": "src/ng-test-recorder/recordings",
+      "description": "Carpeta (relativa a la raíz del workspace) donde se guardan los tests grabados."
+    },
+    "browser": {
+      "type": "string",
+      "enum": [
+        "cft",
+        "chrome"
+      ],
+      "default": "cft",
+      "description": "cft = Chrome for Testing (se descarga si hace falta); chrome = el Chrome instalado, con un perfil propio."
+    },
+    "lang": {
+      "type": "string",
+      "description": "Idioma del panel (es, en, fr, it, de, ja, zh_CN). Por defecto, el del sistema."
+    },
+    "startPath": {
+      "type": "string",
+      "default": "/",
+      "description": "Ruta de la app que se abre al empezar."
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Comandos que se lanzan a la vez que el servidor (p. ej. un backend simulado) y se paran al terminar."
+    },
+    "jestConfig": {
+      "type": "string",
+      "description": "Fichero de configuración de Jest (por defecto, el que Jest encuentre en la raíz)."
+    },
+    "port": {
+      "type": "number",
+      "description": "Puerto del servidor de desarrollo (por defecto, el de la configuración de serve)."
+    },
+    "headless": {
+      "type": "boolean",
+      "default": false,
+      "description": "Sin ventana (solo para pruebas automáticas)."
+    },
+    "remotes": {
+      "type": "object",
+      "default": {},
+      "description": "Dónde está el código de cada microfrontend, por su nombre (solo si un test necesita su código real)."
+    },
+    "profile": {
+      "type": "string",
+      "description": "Carpeta del perfil del navegador (persistente). Por defecto, una por proyecto en ~/.cache/ng-test-recorder."
+    },
+    "script": {
+      "type": "string",
+      "default": "test:record",
+      "description": "Nombre del script de package.json que lanza la grabación (solo para los textos)."
+    }
+  },
+  "required": [
+    "serveTarget"
+  ]
+}

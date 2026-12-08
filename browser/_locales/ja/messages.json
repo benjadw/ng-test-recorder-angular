@@ -1,0 +1,728 @@
+{
+  "ext_name": {
+    "message": "ng test recorder"
+  },
+  "ext_description": {
+    "message": "Angular アプリでの実際の操作を記録し、それを忠実に再現する決定的な Jest テストを生成します。"
+  },
+  "cmd_toggle": {
+    "message": "パネルを開く / 記録を停止"
+  },
+  "panel_close": {
+    "message": "パネルを閉じる"
+  },
+  "steps_aria": {
+    "message": "進行状況"
+  },
+  "step_setup": {
+    "message": "準備"
+  },
+  "step_record": {
+    "message": "記録"
+  },
+  "step_result": {
+    "message": "結果"
+  },
+  "step_done": {
+    "message": "テスト"
+  },
+  "loading": {
+    "message": "読み込み中…"
+  },
+  "err_openFirst": {
+    "message": "先に {0} を開いてください"
+  },
+  "path_whole": {
+    "message": "(状態全体)"
+  },
+  "perm_text": {
+    "message": "記録や再生を行うには、拡張機能がページにアクセスする必要があります。アプリを再読み込みし、iframe やログイン（Keycloak などの SSO）を追跡しますが、これらは通常別のドメインにあります。許可は一度だけで、データがパソコンの外に送られることはありません。"
+  },
+  "perm_button": {
+    "message": "アクセスを許可…"
+  },
+  "perm_granted": {
+    "message": "アクセスが許可されました。続行できます"
+  },
+  "detect_none": {
+    "message": "現在このページには Angular アプリが見つかりません。"
+  },
+  "detect_noneHint": {
+    "message": "ログイン後に表示される場合（Keycloak…）でも、そのまま記録できます。アプリは<b>開発モード</b>（ng serve）で配信されている必要があります。"
+  },
+  "detect_whereTop": {
+    "message": "メインページ上"
+  },
+  "detect_whereIframe": {
+    "message": "iframe 内"
+  },
+  "detect_noDev": {
+    "message": "Angular {0}（{1}）ですが、<b>開発モードではありません</b>（<code>ng</code> オブジェクトがありません）。"
+  },
+  "detect_noDevHint": {
+    "message": "コンポーネントを結果として選べるように、<code>ng serve</code> でアプリを配信してください。"
+  },
+  "detect_searching": {
+    "message": "このタブで Angular を探しています…"
+  },
+  "detect_ok": {
+    "message": "Angular <b>{0}</b>、開発モード、{1}。"
+  },
+  "detect_okDetail": {
+    "message": "<code>ng</code> オブジェクトあり · zone.js {0}"
+  },
+  "detect_zoneYes": {
+    "message": "あり"
+  },
+  "detect_zoneNo": {
+    "message": "なし"
+  },
+  "info_summary": {
+    "message": "詳細情報"
+  },
+  "info_record": {
+    "message": "<b>記録</b>を押すとページが再読み込みされ、読み込み時点からすべてが記録されます：ネットワーク、iframe、Keycloak などの SSO によるログイン… テストはアプリの最後の読み込みから始まります。"
+  },
+  "setup_lead": {
+    "message": "Angular アプリでの操作を記録し、それを<mark>正確に</mark>再現する Jest テストに変換します。"
+  },
+  "setup_name": {
+    "message": "テスト名"
+  },
+  "setup_namePh": {
+    "message": "例：QA ロールのユーザーを登録"
+  },
+  "setup_desc": {
+    "message": "説明"
+  },
+  "setup_optional": {
+    "message": "(任意)"
+  },
+  "setup_descPh": {
+    "message": "何を、なぜ確認するか"
+  },
+  "setup_record": {
+    "message": "記録"
+  },
+  "setup_reloading": {
+    "message": "再読み込み中…"
+  },
+  "setup_hintStop": {
+    "message": "停止：Alt+Shift+R"
+  },
+  "setup_hintName": {
+    "message": "まず名前を付けてください"
+  },
+  "setup_or": {
+    "message": "または"
+  },
+  "play_title": {
+    "message": "保存したテストを再生"
+  },
+  "play_text": {
+    "message": "<code>.json</code> を読み込むと、記録された内容をこのタブでステップごとに確認できます（記録されたバックエンドの応答を使用）。"
+  },
+  "play_load": {
+    "message": "テストを読み込む (.json)"
+  },
+  "play_meta": {
+    "message": "{0} · イベント {1} 件 · リクエスト {2} 件 · チェック {3} 件 · 形式 v{4}"
+  },
+  "play_here": {
+    "message": "ここで再生"
+  },
+  "play_otherOrigin": {
+    "message": "{0} で記録されたものですが、このタブは {1} です。"
+  },
+  "play_open": {
+    "message": "{0} を開く"
+  },
+  "play_thenReopen": {
+    "message": "その後、パネルを開き直してテストを読み込んでください。"
+  },
+  "play_notRecording": {
+    "message": "ng test recorder の記録ではありません"
+  },
+  "play_preparing": {
+    "message": "準備中…"
+  },
+  "rec_title": {
+    "message": "記録中…"
+  },
+  "rec_text": {
+    "message": "いつも通りアプリを使ってください。クリック、キーボード、ネットワーク、タイマーなど、すべてが記録されます。"
+  },
+  "rec_stop": {
+    "message": "記録を<b>停止</b>するには、拡張機能のアイコンをクリックします（または <b>Alt+Shift+R</b>）。"
+  },
+  "result_title": {
+    "message": "テストで何を確認しますか？"
+  },
+  "result_meta": {
+    "message": "{0} の記録 · イベント {1} 件 · リクエスト {2} 件"
+  },
+  "result_foreign": {
+    "message": "他の iframe 内で {0} 件の操作がありました。これらは再生されません。"
+  },
+  "result_element": {
+    "message": "HTML 要素"
+  },
+  "result_elementHint": {
+    "message": "テキスト、値、属性、HTML…"
+  },
+  "result_needsDev": {
+    "message": "開発モードの Angular が必要です"
+  },
+  "result_component": {
+    "message": "Angular コンポーネント"
+  },
+  "result_componentHint": {
+    "message": "状態の任意のプロパティ"
+  },
+  "result_checks": {
+    "message": "チェック ({0})"
+  },
+  "result_remove": {
+    "message": "削除"
+  },
+  "result_none": {
+    "message": "まだありません。テストで結果を確認するため、少なくとも 1 つ追加してください。"
+  },
+  "result_generating": {
+    "message": "生成中…"
+  },
+  "result_generate": {
+    "message": "テストを生成"
+  },
+  "result_discard": {
+    "message": "破棄"
+  },
+  "result_warnings": {
+    "message": "注意"
+  },
+  "result_confirmNoChecks": {
+    "message": "チェックなし · よろしいですか？もう一度クリック"
+  },
+  "confirm_again": {
+    "message": "よろしいですか？もう一度クリック"
+  },
+  "match_equals": {
+    "message": "と等しい"
+  },
+  "match_contains": {
+    "message": "を含む"
+  },
+  "choose_add": {
+    "message": "チェックを追加"
+  },
+  "choose_other": {
+    "message": "別のものを選ぶ"
+  },
+  "choose_cancel": {
+    "message": "キャンセル"
+  },
+  "choose_propTitle": {
+    "message": "どのプロパティを確認しますか？"
+  },
+  "choose_compTitle": {
+    "message": "{0} のどのプロパティを確認しますか？"
+  },
+  "choose_treeHint": {
+    "message": "ツリーのプロパティをクリックしてください（{0} で展開）。"
+  },
+  "tree_component": {
+    "message": "(コンポーネント)"
+  },
+  "exp_label": {
+    "message": "{1} の{0}"
+  },
+  "prop_text": {
+    "message": "テキスト (正規化した textContent)"
+  },
+  "prop_value": {
+    "message": "値 (value)"
+  },
+  "prop_checked": {
+    "message": "チェック状態 (checked)"
+  },
+  "prop_selectedText": {
+    "message": "選択中のオプション (テキスト)"
+  },
+  "prop_disabled": {
+    "message": "無効 (disabled)"
+  },
+  "prop_html": {
+    "message": "内部 HTML (正規化)"
+  },
+  "prop_childCount": {
+    "message": "子要素の数"
+  },
+  "prop_attr": {
+    "message": "属性「{0}」"
+  },
+  "prop_exists": {
+    "message": "DOM に存在する"
+  },
+  "done_preparing": {
+    "message": "JSON を準備中…"
+  },
+  "done_truncated": {
+    "message": "(表示は省略されています。ダウンロードしたファイルは完全です)"
+  },
+  "done_title": {
+    "message": "テストの準備ができました！"
+  },
+  "done_meta": {
+    "message": "{0} · チェック {1} 件 · 模擬リクエスト {2} 件 · イベント {3} 件"
+  },
+  "done_downloadJson": {
+    "message": "JSON をダウンロード"
+  },
+  "done_launcherTitle": {
+    "message": "汎用 Jest ランチャー (ng-test-recorder.spec.ts)"
+  },
+  "done_downloadLauncher": {
+    "message": "ランチャーを取得"
+  },
+  "howto_title": {
+    "message": "使い方"
+  },
+  "howto_1": {
+    "message": "<code>ng-test-recorder.spec.ts</code> を <code>src/ng-test-recorder/</code> にコピーします（一度だけ。すべてのテストで使えます）。"
+  },
+  "howto_2": {
+    "message": "この JSON を <code>src/ng-test-recorder/recordings/</code> に保存します。JSON 1 つが 1 つのテストです。"
+  },
+  "howto_3": {
+    "message": "Jest テストを実行します：<code>npx jest ng-test-recorder</code>"
+  },
+  "howto_req": {
+    "message": "必要条件：jest-preset-angular と、tsconfig.spec.json の <code>\"target\": \"ES2016\"</code>（jest-preset-angular が求めるものと同じ）。"
+  },
+  "howto_special": {
+    "message": "このテストを動かすには設定が必要です"
+  },
+  "howto_specialTitle": {
+    "message": "実行する前に：ランチャーで設定を1つ"
+  },
+  "howto_remoteWhat": {
+    "message": "このテストはマイクロフロントエンド {1}（{2} から読み込み）のコードを使います：{0}。Jest はあなたのプロジェクト内でそれを見つけられません。"
+  },
+  "howto_remoteWhere": {
+    "message": "<code>ng-test-recorder.spec.ts</code> の先頭にある <code>CONFIG</code> に、マイクロフロントエンドのプロジェクトのフォルダー（あなたのプロジェクトのルートからの相対パス）を指定してください："
+  },
+  "howto_remotePath": {
+    "message": "path/to/{0}/project"
+  },
+  "howto_remoteOnce": {
+    "message": "ランチャーごとに1回設定すれば、そのマイクロフロントエンドのすべてのテストに使えます。新しいランチャーをダウンロードしたら再設定してください。"
+  },
+  "done_warnings": {
+    "message": "記録に関する注意"
+  },
+  "done_viewJson": {
+    "message": "記録の JSON を表示"
+  },
+  "done_replay": {
+    "message": "再生を見る"
+  },
+  "done_new": {
+    "message": "新しい記録"
+  },
+  "done_launcherError": {
+    "message": "ランチャーを生成できませんでした：{0}"
+  },
+  "toast_downloaded": {
+    "message": "ダウンロードしました：{0}"
+  },
+  "bridge_hookTimeout": {
+    "message": "このフレームのレコーダーが応答しませんでした。"
+  },
+  "bridge_noHook": {
+    "message": "このフレームにはレコーダーがありません。"
+  },
+  "rec_badge": {
+    "message": "記録中"
+  },
+  "rec_noticeHint": {
+    "message": "停止するには拡張機能のアイコンをクリック（または Alt+Shift+R）"
+  },
+  "hook_warnWindowOpen": {
+    "message": "アプリが window.open({0}) を呼び出しました。テストでは null を返します。"
+  },
+  "hook_warnTimerCap": {
+    "message": "タイマーが多すぎます。{0} 個目以降は実際のタイミングを記録していません。"
+  },
+  "hook_warnLayoutCap": {
+    "message": "レイアウトの読み取りが多すぎます。{0} 回目以降は記録していません。"
+  },
+  "hook_warnNetCap": {
+    "message": "録画したネットワーク応答が {0} MB を超えました。以降の応答は保存されず、テストでは空になります。より短い操作を録画してください。"
+  },
+  "hook_warnCmCap": {
+    "message": "コンポーネント境界で記録した値が {0} MB を超えました。以降の値は保存されていません。より短い操作を録画してください。"
+  },
+  "hook_warnDnd": {
+    "message": "HTML5 のドラッグ＆ドロップが使われました。jsdom は対応していないため、忠実には再現されません。"
+  },
+  "hook_warnBigFile": {
+    "message": "選択したファイルが 5 MB を超えています。内容なしで記録しました。"
+  },
+  "hook_warnMsgPorts": {
+    "message": "MessagePort 付きのメッセージを受信しました。ポートは再現されません。"
+  },
+  "hook_warnExtScript": {
+    "message": "外部スクリプトが動的に読み込まれました（{0}）。Jest では実行されません。"
+  },
+  "hook_warnDiscarded": {
+    "message": "以前のページ読み込み {0} 回分を破棄しました（例：Keycloak のログイン）。テストは最後の読み込みから始まります。"
+  },
+  "hook_warnNoDoc": {
+    "message": "ドキュメントの初期 HTML を取得できませんでした。"
+  },
+  "hook_pickComponent": {
+    "message": "<b>Angular コンポーネント</b>をクリック · <kbd>Esc</kbd> でキャンセル"
+  },
+  "hook_pickElement": {
+    "message": "<b>HTML 要素</b>をクリック · <kbd>Esc</kbd> でキャンセル"
+  },
+  "hook_pickLayers": {
+    "message": "Shift+ホイール または {0}/{1}：奥 / 手前のレイヤー"
+  },
+  "hook_pickFilter": {
+    "message": "タグのみ："
+  },
+  "hook_pickNoLoc": {
+    "message": "要素を特定できませんでした（別の iframe 内にありますか？）"
+  },
+  "hook_noRecording": {
+    "message": "このフレームには記録がありません。"
+  },
+  "hook_component": {
+    "message": "コンポーネント"
+  },
+  "player_viewport": {
+    "message": "ウィンドウは現在 {0} ですが、記録時は {1} でした。サイズに依存する部分は表示が異なる場合があります。"
+  },
+  "player_dialog": {
+    "message": "{0} が記録と一致しません。"
+  },
+  "player_unrecordedReq": {
+    "message": "{0} は記録にありませんでした（ネットワークエラーで応答しました）。"
+  },
+  "player_unrecorded": {
+    "message": "{0} は記録にありませんでした。"
+  },
+  "player_notFound": {
+    "message": "ステップ {0}：「{2}」の対象 {1} が見つかりませんでした。"
+  },
+  "player_files": {
+    "message": "選択したファイルを再現できませんでした。"
+  },
+  "player_screenDiffers": {
+    "message": "ステップ {0}（{2} での {1}）：画面が記録と異なります。"
+  },
+  "player_expScreen": {
+    "message": "{0}：アサーション時点の画面が記録と一致しません"
+  },
+  "player_expNoComp": {
+    "message": "{0}：コンポーネント {1} が見つかりませんでした"
+  },
+  "player_expNoProp": {
+    "message": "{0}：プロパティが存在しません"
+  },
+  "player_expNoEl": {
+    "message": "{0}：要素が見つかりませんでした"
+  },
+  "player_expMismatch": {
+    "message": "{0} — 期待値 {1}、実際の値 {2}"
+  },
+  "player_unused": {
+    "message": "記録されたリクエストのうち {0} 件が再生中に送信されませんでした。"
+  },
+  "player_stopped": {
+    "message": "ステップ {0} で再生を停止しました。"
+  },
+  "player_stop": {
+    "message": "停止"
+  },
+  "player_results": {
+    "message": "結果"
+  },
+  "player_close": {
+    "message": "閉じる"
+  },
+  "player_sumFail": {
+    "message": "再生結果が記録と異なります（失敗 {0} 件）"
+  },
+  "player_sumOk": {
+    "message": "再生完了：チェック {0} 件に合格"
+  },
+  "player_check": {
+    "message": "チェック"
+  },
+  "action_recording": {
+    "message": "記録中… クリックで停止"
+  },
+  "action_playing": {
+    "message": "再生中… クリックで停止"
+  },
+  "action_cantRun": {
+    "message": "ng test recorder はこのページでは実行できません"
+  },
+  "err_otherTab": {
+    "message": "別のタブで記録が進行中です。"
+  },
+  "err_noAngular": {
+    "message": "このタブで記録された Angular アプリが検出されませんでした。開発モード（ng serve）で配信されていますか？"
+  },
+  "err_export": {
+    "message": "記録をエクスポートできませんでした。"
+  },
+  "err_badJson": {
+    "message": "ファイルが有効な JSON ではありません。"
+  },
+  "err_notRecording": {
+    "message": "この JSON は ng test recorder の記録ではありません。"
+  },
+  "err_iframeRecording": {
+    "message": "この記録は iframe 内で作成されました。プレーヤーはメインページのアプリのみに対応しています。"
+  },
+  "err_stopFirst": {
+    "message": "先に進行中の記録を停止してください。"
+  },
+  "err_tooBig": {
+    "message": "記録が sessionStorage に収まりません（{0}）。"
+  },
+  "err_prepare": {
+    "message": "ページを準備できませんでした：{0}"
+  },
+  "err_reloaded": {
+    "message": "完了前にページが再読み込みされたため、記録が失われました。もう一度記録してください。"
+  },
+  "err_noLast": {
+    "message": "このタブではまだ記録が生成されていません。"
+  },
+  "err_template": {
+    "message": "ランチャーのテンプレートが破損しています"
+  },
+  "perm_pageTitle": {
+    "message": "ページへのアクセス"
+  },
+  "perm_pageIntro": {
+    "message": "テストを<b>記録</b>・<b>再生</b>するために、ng test recorder は使用中に閲覧するページを読み取り・変更できる必要があります："
+  },
+  "perm_pageWhy1": {
+    "message": "アプリを再読み込みし、最初から記録します（ネットワーク、タイマー、イベント…）。"
+  },
+  "perm_pageWhy2": {
+    "message": "iframe やログイン（Keycloak などの SSO）を追跡します。これらは通常別のドメインにあります。"
+  },
+  "perm_pageWhy3": {
+    "message": "再生時には、バックエンドへの呼び出しを記録された応答に置き換えます。"
+  },
+  "perm_pagePrivacy": {
+    "message": "パネルから指示したときだけ動作します。すべてはお使いのパソコン内にとどまり、拡張機能がサーバーにデータを送信することはありません。権限は chrome://extensions でいつでも取り消せます。"
+  },
+  "perm_pageGrant": {
+    "message": "アクセスを許可"
+  },
+  "perm_pageCancel": {
+    "message": "今はしない"
+  },
+  "perm_pageDenied": {
+    "message": "アクセスが許可されませんでした。許可がないと記録も再生もできません。"
+  },
+  "diag_link": {
+    "message": "このアプリでコンポーネントモードは使えますか？診断を実行"
+  },
+  "diag_name": {
+    "message": "コンポーネントモードの診断"
+  },
+  "diag_title": {
+    "message": "診断：コンポーネントを選択"
+  },
+  "diag_text": {
+    "message": "アプリの読み込みを記録しました。単独でテストしたいコンポーネントをクリックすると、その境界で記録できるかどうかをお知らせします。"
+  },
+  "diag_pick": {
+    "message": "コンポーネントを選択"
+  },
+  "diag_noReport": {
+    "message": "レポートを生成できませんでした。"
+  },
+  "diag_noDev": {
+    "message": "アプリが開発モードではありません（ng オブジェクトなし）。ng serve で配信してください。"
+  },
+  "diag_ng": {
+    "message": "Angular {0}、開発モード。"
+  },
+  "diag_defs": {
+    "message": "読み込み時に取得した定義：コンポーネント {0}、サービス {1}、ディレクティブ {2}、パイプ {3}、モジュール {4}。"
+  },
+  "diag_missed": {
+    "message": "画面上の {0} 個のコンポーネントは定義時に検出できませんでした（例：{1}）。ネイティブのクラスフィールドでコンパイルされたライブラリによくあります。"
+  },
+  "diag_missedNone": {
+    "message": "画面上のすべてのコンポーネントを定義時に検出しました。"
+  },
+  "diag_noComp": {
+    "message": "選択したコンポーネントを解析できませんでした。"
+  },
+  "diag_comp": {
+    "message": "コンポーネント：{0} <{1}>"
+  },
+  "diag_standalone": {
+    "message": "standalone"
+  },
+  "diag_module": {
+    "message": "NgModule で宣言"
+  },
+  "diag_compMissed": {
+    "message": "このコンポーネントの定義は読み込み時に検出できませんでした。作成時からは記録できません。"
+  },
+  "diag_io": {
+    "message": "入力：{0} · 出力：{1}"
+  },
+  "diag_tokens": {
+    "message": "注入：{0}"
+  },
+  "diag_tokensNone": {
+    "message": "依存関係を注入していません。"
+  },
+  "diag_svcOk": {
+    "message": "{0}（フィールド「{1}」）：検出済みのサービス。境界で記録されます。"
+  },
+  "diag_svcProxy": {
+    "message": "{0}（フィールド「{1}」）：定義時に検出できなかったライブラリのサービス。プロキシで記録されます（コンストラクター内の呼び出しのみ失われます）。"
+  },
+  "diag_token": {
+    "message": "{0}：検出済みのサービスではないトークンまたは値。値を取得します。"
+  },
+  "diag_children": {
+    "message": "Angular の子：{0}"
+  },
+  "diag_childrenMissed": {
+    "message": "定義時に検出できなかった子：{0}。これらのサービス呼び出しはプロキシで記録されます。"
+  },
+  "diag_wc": {
+    "message": "内部の Web コンポーネント：{0}。内部は再現されませんが、発行するイベントは再現されます。"
+  },
+  "diag_iframes": {
+    "message": "内部の iframe：{0}。内容は再現されませんが、メッセージは再現されます。"
+  },
+  "diag_projection": {
+    "message": "投影コンテンツ（ng-content）を使用：静的 HTML として再作成されます。"
+  },
+  "diag_reportTitle": {
+    "message": "診断レポート"
+  },
+  "diag_verdict_ok": {
+    "message": "対応：このコンポーネントは境界で記録できます。"
+  },
+  "diag_verdict_warn": {
+    "message": "注意付きで対応：「!」の項目を確認してください。"
+  },
+  "diag_verdict_bad": {
+    "message": "障害があります：{0}の項目を確認してください。"
+  },
+  "diag_copy": {
+    "message": "レポートをコピー"
+  },
+  "diag_copied": {
+    "message": "レポートをコピーしました"
+  },
+  "diag_done": {
+    "message": "終了"
+  },
+  "cm_pick": {
+    "message": "コンポーネントを 1 つだけテスト…"
+  },
+  "cm_target": {
+    "message": "テスト対象のコンポーネント：{0}"
+  },
+  "cm_clear": {
+    "message": "コンポーネントを外す（アプリケーションテスト）"
+  },
+  "cm_hint": {
+    "message": "境界で記録します：テストではこのコンポーネント（子を含む）だけをマウントし、サービスは記録内容に置き換えます。"
+  },
+  "cm_pickBanner": {
+    "message": "テストしたいコンポーネントをクリック · Esc でキャンセル"
+  },
+  "pick_layersHint": {
+    "message": "Shift+ホイール または {0}/{1}：奥 / 手前のコンポーネント"
+  },
+  "pick_filterOn": {
+    "message": "タグのみ："
+  },
+  "pick_noMatch": {
+    "message": "ここにはフィルターに一致するコンポーネントがありません"
+  },
+  "pick_filterPh": {
+    "message": "任意：app-user, mfe-*, *-card"
+  },
+  "pick_filterTitle": {
+    "message": "セレクターをタグで絞り込む"
+  },
+  "pick_filterText": {
+    "message": "テスト対象のコンポーネントやチェック項目を選ぶとき、タグが一致する要素だけがハイライトされ、選択できます。目的の要素が多くの要素に隠れているときに便利です。空にすると絞り込みません。"
+  },
+  "pick_remoteTitle": {
+    "message": "これはマイクロフロントエンド「{0}」が描画しています"
+  },
+  "pick_remoteText": {
+    "message": "{0} の内側にあります。Jest のテストはマイクロフロントエンドを読み込まないため、このチェックはブラウザーでの再生時にのみ行われ、Jest では警告付きでスキップされます。Jest で確認するには、マイクロフロントエンドのコンポーネントをテスト対象にして録画してください。"
+  },
+  "exp_remoteOnly": {
+    "message": "マイクロフロントエンド「{0}」のもの：ブラウザーでの再生時のみチェックされ、Jest ではチェックされません"
+  },
+  "cm_mode": {
+    "message": "コンポーネントモード：{0}"
+  },
+  "cm_noNg": {
+    "message": "コンポーネントを選べません：アプリが開発モードではありません（ng オブジェクトなし）。"
+  },
+  "hook_cmNoTarget": {
+    "message": "記録中にコンポーネント {0} が見つかりませんでした：アプリケーションテストを生成しました。"
+  },
+  "setup_scope": {
+    "message": "何を記録しますか？"
+  },
+  "scope_cmp": {
+    "message": "コンポーネント 1 つ"
+  },
+  "scope_cmpHint": {
+    "message": "単独テスト：そのコンポーネントと子のみ"
+  },
+  "scope_app": {
+    "message": "アプリ全体"
+  },
+  "scope_appHint": {
+    "message": "ページの読み込みから"
+  },
+  "cm_change": {
+    "message": "変更"
+  },
+  "cm_pickNow": {
+    "message": "ページ上でコンポーネントを選択"
+  },
+  "setup_hintPick": {
+    "message": "先にコンポーネントを選んでください"
+  },
+  "tools_summary": {
+    "message": "ツール"
+  },
+  "tools_sub": {
+    "message": "テストの再生、診断、詳細"
+  },
+  "diag_heading": {
+    "message": "診断"
+  },
+  "diag_short": {
+    "message": "このアプリをコンポーネント単位で記録できるか、テストで何が置き換わるかを確認します。"
+  },
+  "diag_run": {
+    "message": "このアプリを診断"
+  }
+}
