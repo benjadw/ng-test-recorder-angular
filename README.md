@@ -126,3 +126,8 @@ Se ejecutan con el resto de tus tests (`npx jest`, `npm test`).
 - Un remoto de Module Federation se prueba en su frontera; su interior, con su código (`remotes`) o en
   su propio proyecto.
 - Los JSON contienen lo que viajó por la red y lo que se tecleó: usa usuarios de prueba.
+
+## Licencia
+
+[MIT](LICENSE). Las fuentes incluidas (Inter, Inter Tight y DM Mono) tienen licencia OFL: sus textos están en
+`browser/fonts/`.

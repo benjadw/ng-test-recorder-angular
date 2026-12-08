@@ -11,7 +11,7 @@
     "module-federation",
     "schematics"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "main": "testing/index.js",
   "types": "testing/index.d.ts",
   "exports": {
