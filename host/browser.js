@@ -123,19 +123,54 @@ async function launchBrowser(opts) {
   args.unshift('--disable-infobars', ...(opts.args || []));
   if (opts.headless) args.unshift('--headless=new');
   const proc = spawn(exe, args, { stdio: 'ignore', env: Object.assign({}, process.env, { LANGUAGE: lang }) });
+  let exited = null;
+  proc.on('exit', (code) => { exited = code == null ? 'cerrado' : 'código ' + code; });
+  proc.on('error', (e) => { exited = e.message; });
+  const fail = (msg) => {
+    try { proc.kill(); } catch (e) { /* noop */ }
+    return new Error(msg);
+  };
+  // Chrome deja en su perfil el puerto y la ruta de su conexión de depuración (DevToolsActivePort):
+  // así no hace falta preguntarle por HTTP, que es lo que desvían los proxies y VPN de empresa
   let port = null;
+  let wsPath = null;
   for (let i = 0; i < 200 && !port; i++) {
-    try { port = Number(fs.readFileSync(portFile, 'utf8').split('\n')[0]); } catch (e) { await sleep(100); }
+    try {
+      const lines = fs.readFileSync(portFile, 'utf8').split(String.fromCharCode(10)).map((l) => l.trim());
+      if (lines[1]) { port = Number(lines[0]); wsPath = lines[1]; }
+    } catch (e) { /* aún no está */ }
+    if (!port) {
+      if (exited && i > 10) break;
+      await sleep(100);
+    }
   }
-  if (!port) throw new Error(`El navegador no arrancó (${exe}).`);
-  let ver = null;
-  for (let i = 0; i < 100 && !ver; i++) {
-    try { ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json(); } catch (e) { await sleep(100); }
+  if (!port) {
+    throw fail(exited
+      ? `El navegador se cerró nada más abrirse (${exited}). Si ya hay una ventana abierta con el perfil de grabación (${profile}), ciérrala y vuelve a intentarlo.`
+      : `El navegador no arrancó (${exe}).`);
   }
-  if (!ver) throw new Error('No se pudo conectar con el navegador por CDP.');
   const WS = globalThis.WebSocket || require('ws');
-  const ws = new WS(ver.webSocketDebuggerUrl);
-  await new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });
+  let ws = null;
+  let why = '';
+  for (let i = 0; i < 50 && !ws; i++) {
+    try {
+      const sock = new WS(`ws://127.0.0.1:${port}${wsPath}`);
+      await new Promise((r, j) => {
+        sock.addEventListener('open', r);
+        sock.addEventListener('error', (e) => j(new Error((e && (e.message || (e.error && e.error.message))) || 'error de conexión')));
+        sock.addEventListener('close', () => j(new Error('conexión rechazada')));
+      });
+      ws = sock;
+    } catch (e) {
+      why = e.message;
+      if (exited) break;
+      await sleep(200);
+    }
+  }
+  if (!ws) {
+    throw fail(`No se pudo conectar con el navegador por CDP (127.0.0.1:${port}: ${exited ? 'el navegador se cerró, ' + exited : why}). ` +
+      'Suele deberse a un antivirus o a una política de la empresa que impide depurar Chrome: mira chrome://policy (RemoteDebuggingAllowed).');
+  }
   const cdp = new Cdp(ws);
   const close = async () => {
     try { await cdp.send('Browser.close'); } catch (e) { /* noop */ }
