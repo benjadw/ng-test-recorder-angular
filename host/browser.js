@@ -119,7 +119,8 @@ async function launchBrowser(opts) {
     `--window-size=${opts.width || 1360},${opts.height || 900}`,
     'about:blank'
   ];
-  args.unshift('--ignore-certificate-errors', ...(opts.args || [])); // ng serve --ssl usa un certificado propio
+  // sin las barras de aviso («Chrome for Testing solo sirve para…»): quitan sitio a la app
+  args.unshift('--disable-infobars', ...(opts.args || []));
   if (opts.headless) args.unshift('--headless=new');
   const proc = spawn(exe, args, { stdio: 'ignore', env: Object.assign({}, process.env, { LANGUAGE: lang }) });
   let port = null;
