@@ -120,7 +120,7 @@ async function record(options, context) {
           browser: options.browser || 'cft', lang, headless: !!options.headless || process.env.NGTR_HEADLESS === '1',
           profileDir: options.profile ? path.resolve(root, options.profile) : defaultProfile(root, options.browser || 'cft'), log,
           // ng serve --ssl usa un certificado propio; en los demás casos se comprueban como siempre
-          args: url.startsWith('https:') ? ['--ignore-certificate-errors'] : []
+          args: (url.startsWith('https:') ? ['--ignore-certificate-errors'] : []).concat(options.browserArgs || [])
         });
         const verifier = new Verifier({
           workspaceRoot: root, recordingsDir: options.recordingsDir || 'src/ng-test-recorder/recordings',

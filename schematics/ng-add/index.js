@@ -56,7 +56,7 @@ function pickProject(ws, wanted) {
   if (apps.length === 1) return apps[0];
   if (ws.defaultProject && apps.indexOf(ws.defaultProject) >= 0) return ws.defaultProject;
   if (!apps.length) throw new SchematicsException('No hay ninguna aplicación en angular.json.');
-  throw new SchematicsException(`Hay varias aplicaciones (${apps.join(', ')}): indica una con --project.`);
+  throw new SchematicsException(`Hay varias aplicaciones (${apps.join(', ')}). Indica en cuál quieres grabar, por ejemplo:\n\n  npx ng generate ng-test-recorder:ng-add --project ${apps[0]}\n`);
 }
 
 function addRecordTarget(options, ctx) {
@@ -76,17 +76,20 @@ function addRecordTarget(options, ctx) {
     }
     if (!conf) conf = serve.defaultConfiguration || (serve.configurations && serve.configurations.development ? 'development' : '');
     const commands = String(options.commands || '').split(';').map((s) => s.trim()).filter(Boolean);
-    targets.record = {
-      builder: 'ng-test-recorder:record',
-      options: Object.assign({
-        serveTarget: `${name}:serve${conf ? ':' + conf : ''}`,
-        recordingsDir: options.recordingsDir || 'src/ng-test-recorder/recordings',
-        browser: options.browser || 'cft',
-        script: options.script || 'test:record'
-      }, commands.length ? { commands } : {})
-    };
+    const browserArgs = String(options.browserArgs || '').split(' ').map((s) => s.trim()).filter(Boolean);
+    // si ya estaba configurado, se conserva lo demás (remotes, jestConfig…): solo cambia lo respondido
+    const prev = targets.record && targets.record.builder === 'ng-test-recorder:record' ? targets.record.options || {} : {};
+    const opts = Object.assign({}, prev, {
+      serveTarget: `${name}:serve${conf ? ':' + conf : ''}`,
+      recordingsDir: options.recordingsDir || 'src/ng-test-recorder/recordings',
+      browser: options.browser || 'cft',
+      script: options.script || 'test:record'
+    });
+    if (commands.length) opts.commands = commands; else delete opts.commands;
+    if (browserArgs.length) opts.browserArgs = browserArgs; else delete opts.browserArgs;
+    targets.record = { builder: 'ng-test-recorder:record', options: opts };
     writeJson(tree, 'angular.json', ws);
-    context.logger.info(`✓ angular.json: target «${name}:record» (graba con ${targets.record.options.serveTarget})`);
+    context.logger.info(`✓ angular.json: target «${name}:record» (graba con ${opts.serveTarget}${browserArgs.length ? '; Chrome con ' + browserArgs.join(' ') : ''})`);
     return tree;
   };
 }

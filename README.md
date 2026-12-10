@@ -13,6 +13,9 @@ npm install -D github:benjadw/ng-test-recorder-angular
 npx ng generate ng-test-recorder:ng-add
 ```
 
+Si el workspace tiene varias aplicaciones, indica cuál: `npx ng generate ng-test-recorder:ng-add --project mi-app`.
+Puedes volver a lanzarlo para cambiar las respuestas: conserva el resto de la configuración.
+
 El instalador pregunta:
 
 1. con qué configuración de `ng serve` quieres grabar (`development`, `mock`…);
@@ -20,7 +23,8 @@ El instalador pregunta:
 3. qué navegador se abre: **Chrome for Testing** (recomendado; se descarga la primera vez) o tu Chrome
    instalado (con un perfil propio para grabar);
 4. si hay comandos que deban arrancar a la vez que la app (p. ej. un backend simulado);
-5. si el proyecto no tiene Jest, si lo instala y configura con `jest-preset-angular`.
+5. si Chrome necesita argumentos extra (p. ej. `--disable-web-security`);
+6. si el proyecto no tiene Jest, si lo instala y configura con `jest-preset-angular`.
 
 Y deja configurado:
 
@@ -125,6 +129,7 @@ avisa. Sigue siendo un test de Jest, pero:
 | `chrome` | `false` | generar todos los tests directamente para Chrome |
 | `jestConfig` | el que encuentre Jest | configuración de Jest para comprobar los tests |
 | `remotes` | `{}` | código de cada microfrontend, solo si un test necesita su código real |
+| `browserArgs` | `[]` | argumentos extra para Chrome, también en los tests en Chrome (p. ej. `["--disable-web-security"]`) |
 | `profile` | `~/.cache/ng-test-recorder/…` | perfil del navegador (los inicios de sesión se conservan) |
 
 ## Requisitos

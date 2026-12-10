@@ -56,6 +56,14 @@
       "default": {},
       "description": "Dónde está el código de cada microfrontend, por su nombre (solo si un test necesita su código real)."
     },
+    "browserArgs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Argumentos extra para Chrome al grabar y en los tests que se ejecutan en Chrome, p. ej. [\"--disable-web-security\"]."
+    },
     "profile": {
       "type": "string",
       "description": "Carpeta del perfil del navegador (persistente). Por defecto, una por proyecto en ~/.cache/ng-test-recorder."

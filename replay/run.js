@@ -52,6 +52,20 @@ async function replay(o) {
   } finally { release(); }
 }
 
+/** Los argumentos de Chrome que el proyecto puso en su target `record` (browserArgs). */
+function browserArgs(root, target) {
+  try {
+    const ws = JSON.parse(fs.readFileSync(path.join(root, 'angular.json'), 'utf8'));
+    const proj = (ws.projects || {})[String(target).split(':')[0]] || {};
+    const targets = proj.architect || proj.targets || {};
+    for (const k of Object.keys(targets)) {
+      const t = targets[k];
+      if (t && /^ng-test-recorder:record$/.test(t.builder || '')) return ((t.options || {}).browserArgs || []).map(String);
+    }
+  } catch (e) { /* sin angular.json legible: ninguno */ }
+  return [];
+}
+
 async function replayOnce(o, dir) {
   const rec = JSON.parse(fs.readFileSync(o.json, 'utf8'));
   const code = o.code && fs.existsSync(o.code) ? JSON.parse(zlib.gunzipSync(fs.readFileSync(o.code)).toString('utf8')) : {};
@@ -67,7 +81,7 @@ async function replayOnce(o, dir) {
   const { cdp, close } = await launchBrowser({
     browser: o.browser, headless: true, lang: env.language || 'es',
     // un solo proceso para todos los orígenes: una única sesión intercepta también los iframes
-    args: ['--disable-features=IsolateOrigins,site-per-process', '--disable-site-isolation-trials', '--mute-audio', '--disable-background-timer-throttling']
+    args: ['--disable-features=IsolateOrigins,site-per-process', '--disable-site-isolation-trials', '--mute-audio', '--disable-background-timer-throttling'].concat(browserArgs(o.root, o.target))
   });
   try {
     const page = (await cdp.send('Target.getTargets')).targetInfos.find((t) => t.type === 'page');

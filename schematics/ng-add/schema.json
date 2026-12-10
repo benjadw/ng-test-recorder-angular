@@ -50,6 +50,11 @@
       "description": "Comandos que se lanzan a la vez que el servidor al grabar (separados por «;»), p. ej. un backend simulado.",
       "x-prompt": "¿Algún comando que deba arrancar a la vez que la app al grabar? (separados por «;», vacío = ninguno)"
     },
+    "browserArgs": {
+      "type": "string",
+      "description": "Argumentos extra para Chrome, separados por espacios (p. ej. --disable-web-security). Se usan al grabar y en los tests que se ejecutan en Chrome.",
+      "x-prompt": "¿Algún argumento extra para Chrome? (separados por espacios, p. ej. --disable-web-security; vacío = ninguno)"
+    },
     "script": {
       "type": "string",
       "default": "test:record",
